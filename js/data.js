@@ -203,6 +203,11 @@ const BLOGPOSTS = [
 <h2>En dan: wachten</h2>
 <img class="afbeelding" src="images/20260419_200938_copy_1024x2216.jpg" alt="Twee glazen potten met moromi" style="margin: 8px 0 16px;">
 <p>Daarna gaat alles in grote potten met pekel: de moromi. Elke week even roeren, en verder... geduld. Eerste proefronde over een paar maanden, de echte saus hoop ik in de winter van 2027 te kunnen bottelen.</p>
+<h2>Update, 11 oktober: zes maanden moromi</h2>
+<p>De moromi bestaat inmiddels een half jaar, en dat is te zien. Vóór het roeren zie je de scheiding mooi: de vaste stof boven, de vloeistof eronder — en die vloeistof wordt al duidelijk donkerder. Dezelfde potten als in april, inmiddels een stuk donkerder van binnen. En de eerste voorzichtige proef? Daar zit umami in. De richting is goed.</p>
+<img class="afbeelding" src="images/20261011_114010_copy_273x591.jpg" alt="De moromi vóór het roeren: de scheiding is zichtbaar" style="margin: 8px 0 16px;">
+<img class="afbeelding" src="images/20261011_114023_copy_1280x591.jpg" alt="Drie potten moromi, een half jaar op weg" style="margin: 8px 0 16px;">
+<img class="afbeelding" src="images/20261011_114222_copy_1280x591.jpg" alt="De moromi wordt donkerder" style="margin: 8px 0 16px;">
 <p>We houden het op de blog bij — van boon tot druppel.</p>`,
       en: `<p>We've made mead, kombucha and sambal before, but this is a different league: real soy sauce. From bean to sauce easily takes one to two years. Today, April 20th, is day one.</p>
 <h2>Step 1: soaking</h2>
@@ -218,6 +223,11 @@ const BLOGPOSTS = [
 <h2>And then: waiting</h2>
 <img class="afbeelding" src="images/20260419_200938_copy_1024x2216.jpg" alt="Two glass jars with moromi" style="margin: 8px 0 16px;">
 <p>After that, everything goes into large jars with brine: the moromi. Stir it every week, and then... patience. First tasting in a few months, and I hope to bottle the real sauce in the winter of 2027.</p>
+<h2>Update, October 11th: six months of moromi</h2>
+<p>The moromi is half a year old now, and you can tell. Before stirring, the separation shows beautifully: the solids on top, the liquid underneath — and that liquid is already turning noticeably darker. Same jars as in April, a lot darker on the inside by now. And the first cautious taste? There's umami in there. We're heading in the right direction.</p>
+<img class="afbeelding" src="images/20261011_114010_copy_273x591.jpg" alt="The moromi before stirring: the separation is visible" style="margin: 8px 0 16px;">
+<img class="afbeelding" src="images/20261011_114023_copy_1280x591.jpg" alt="Three jars of moromi, six months in" style="margin: 8px 0 16px;">
+<img class="afbeelding" src="images/20261011_114222_copy_1280x591.jpg" alt="The moromi keeps getting darker" style="margin: 8px 0 16px;">
 <p>We'll keep updating the blog — from bean to drop.</p>`
     }
   }
