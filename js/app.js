@@ -188,6 +188,22 @@ const TEKSTEN = {
   footerOndertitel: { nl: "urban boerderij in Cruquius", en: "urban farm in Cruquius" },
   footerAppLink: { nl: "Onze moestuin-app", en: "Our garden app" },
   footerTag: { nl: "Handgemaakt · Seizoensgebonden · Soms mislukt", en: "Handmade · Seasonal · Failures included" },
+  privacyKop: { nl: "Privacy", en: "Privacy" },
+  privacyTekst: [
+    {
+      nl: "Op deze site wordt zo weinig mogelijk bijgehouden. De bezoekersstatistieken lopen via GoatCounter: anoniem, zonder cookies en zonder persoonsgegevens. Daarom hoef je hier geen cookiebanner weg te klikken.",
+      en: "This site keeps track of as little as possible. Visitor stats run through GoatCounter: anonymous, no cookies, no personal data. Which is why you don't have to click away a cookie banner here."
+    },
+    {
+      nl: "Stuur je ons een bericht via het contactformulier, dan gaan je naam, e-mailadres en bericht via Web3Forms naar hallo@cruquiuscrafts.nl. We gebruiken die gegevens alleen om je te antwoorden — geen nieuwsbrief, geen delen met derden, en als je het wilt halen we ze er weer af.",
+      en: "If you send us a message through the contact form, your name, email address and message travel via Web3Forms to hallo@cruquiuscrafts.nl. We use those details only to reply to you — no newsletter, nothing shared with anyone, and if you ask, we'll take them out again."
+    },
+    {
+      nl: "Vragen of nieuwsgierig naar wat we van je hebben? Mail naar hallo@cruquiuscrafts.nl — één berichtje is genoeg.",
+      en: "Questions, or curious what we have of yours? Email hallo@cruquiuscrafts.nl — one message is enough."
+    }
+  ],
+  privacySlot: { nl: "We bewaren van iedereen precies evenveel: bijna niets.", en: "Everyone's file here is exactly the same size: nearly empty." },
   bertKop: { nl: "Bert — hout &amp; keuken", en: "Bert — wood &amp; kitchen" },
   bertTekst: {
     nl: "Spiegels en snijplanken uit eigen zaagwerk, fermenten, siropen van echte wortels en fruit — tot de pot dicht moet. Mislukte experimenten? Die lees je gewoon als blogpost.",
@@ -404,7 +420,6 @@ views.over = function () {
 };
 
 views.contact = views.over;
-
 views.bedankt = function () {
   const varianten = TEKSTEN.bedanktTeksten;
   const gekozen = varianten[Math.floor(Math.random() * varianten.length)];
@@ -413,6 +428,17 @@ views.bedankt = function () {
       <h2>${t(TEKSTEN.bedanktKop)}</h2>
       <p style="margin-top:10px;">${t(gekozen)}</p>
       <p style="margin-top:14px;"><a class="knop groen klein" href="#/">${t(TEKSTEN.nav.home)}</a></p>
+    </div>`;
+};
+
+
+views.privacy = function () {
+  const paragrafen = TEKSTEN.privacyTekst.map(p => `<p>${t(p)}</p>`).join("\n");
+  return `
+    <div class="sectie-kop"><h2>${t(TEKSTEN.privacyKop)}</h2></div>
+    <div class="artikel">
+      ${paragrafen}
+      <p class="slotzin"><em>${t(TEKSTEN.privacySlot)}</em></p>
     </div>`;
 };
 
@@ -465,6 +491,7 @@ function render() {
   else if (delen[0] === "blog") html = views.blog();
   else if (delen[0] === "over" || delen[0] === "contact") html = taal === "en" ? views.overEn() : views.over();
   else if (delen[0] === "bedankt") html = views.bedankt();
+  else if (delen[0] === "privacy") html = views.privacy();
   else html = `<div class="leeg">${t(TEKSTEN.nietGevonden)}</div>`;
 
   app.innerHTML = html;
@@ -477,6 +504,8 @@ function render() {
   });
   const contactLink = document.getElementById("footer-contact");
   if (contactLink) contactLink.textContent = t(TEKSTEN.nav.contact);
+  const privacyLink = document.getElementById("footer-privacy");
+  if (privacyLink) privacyLink.textContent = t(TEKSTEN.privacyKop);
   const appLink = document.getElementById("footer-app-link");
   if (appLink) appLink.textContent = t(TEKSTEN.footerAppLink);
   const ondertitel = document.getElementById("footer-ondertitel");

@@ -18,6 +18,7 @@ const ZEEPPOSTS = [
       nl: `<p>Soms begint een project met een vraag, en soms met een kilo natriumhydroxide waarvan je niet meer weet waarom je het ooit kocht. Bij mij was het het tweede. Ik had 3 kg liggen, 99,5% zuiver, voor iets met pretzels of seitan, geen idee meer. Toen ik me afvroeg of zelf zeep maken eigenlijk moeilijk is, was het antwoord dus al in huis.</p>
 <h2>Wat is loog eigenlijk?</h2>
 <p>Natriumhydroxide, opgelost in water, heet loog. Het bijt in huid en ogen, dus bril, handschoenen en lange mouwen zijn geen overbodige luxe. Zeep ontstaat pas als olie met loog reageert, en daarna is de loog verbruikt. Vroeger maakte men loog van houtas: regenwater door een vat as laten lopen en de sterkte testen met een ei. Die zeep werd zacht, want houtas geeft kalium in plaats van natrium.</p>
+<p>En voor de zekerheid: alle projecten hier doe je op eigen risico \u2014 bij loog dubbel en dwars. Lees je goed in en volg de veiligheidsinstructies op de verpakking.</p>
 <h2>Het recept</h2>
 <p>Olijfolie, kokosolie en zonnebloemolie, met een beetje minder loog dan strikt nodig. Die marge heet superfat en maakt de zeep milder en vergevingsgezinder. De hoeveelheden reken je uit met een lye calculator, nooit op gevoel.</p>
 <h2>De geur uit eigen tuin</h2>
@@ -34,6 +35,7 @@ const ZEEPPOSTS = [
       en: `<p>Sometimes a project starts with a question, and sometimes with a kilo of sodium hydroxide you no longer remember buying. For me it was the second one. I had 3 kg lying around, 99.5% pure, for something involving pretzels or seitan \u2014 no idea what, anymore. So when I started wondering whether making your own soap is actually difficult, it turned out the answer was already in the house.</p>
 <h2>What is lye, actually?</h2>
 <p>Sodium hydroxide, dissolved in water, is called lye. It burns skin and eyes, so goggles, gloves and long sleeves are not an optional extra. Soap only forms once oil reacts with the lye, and after that the lye is used up. In the old days people made lye from wood ash: run rainwater through a barrel of ash and test the strength with an egg. That soap stayed soft, because wood ash gives potassium instead of sodium.</p>
+<p>And to be safe: everything here you do at your own risk \u2014 with lye, doubly so. Read up properly and follow the safety instructions on the packaging.</p>
 <h2>The recipe</h2>
 <p>Olive oil, coconut oil and sunflower oil, with slightly less lye than strictly required. That margin is called superfat, and it makes the soap milder and more forgiving. You work out the amounts with a lye calculator, never by feel.</p>
 <h2>The scent from our own garden</h2>
