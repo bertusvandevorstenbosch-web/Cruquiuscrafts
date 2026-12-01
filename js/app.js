@@ -34,6 +34,11 @@ function nldatum(iso) {
 // Contactblok: formulier + direct-mailen-regel. Als functie zodat de labels
 // mee-wisselen van taal (het Engelse Over ons is een const die maar één keer
 // wordt opgebouwd, dus het formulier mag daar niet statisch in staan).
+function postCover(p) {
+  // Een post mag een afbeelding als object {nl, en} hebben (taalbewuste cover).
+  return typeof p.afbeelding === "object" ? p.afbeelding[taal] : p.afbeelding;
+}
+
 function contactBlok() {
   return `
       <div class="contact-blok">
@@ -291,7 +296,7 @@ views.home = function () {
       <div class="grid">
         ${laatste.map(p => `
           <a class="kaart post-kaart" href="#/blog/${p.slug}" style="text-decoration:none; color:inherit;">
-            <img class="afbeelding" src="${p.afbeelding}" alt="">
+            <img class="afbeelding" src="${postCover(p)}" alt="">
             <div class="inhoud">
               <div class="datum">${nldatum(p.datum)}</div>
               <h3>${t(p.titel)}</h3>
@@ -342,7 +347,7 @@ views.buurt = function () {
     <div class="grid">
       ${posts.map(p => `
         <a class="kaart post-kaart" href="#/blog/${p.slug}" style="text-decoration:none; color:inherit;">
-          <img class="afbeelding" src="${p.afbeelding}" alt="">
+          <img class="afbeelding" src="${postCover(p)}" alt="">
           <div class="inhoud">
             <div class="datum">${nldatum(p.datum)} · ${p.auteur}</div>
             <h3>${t(p.titel)}</h3>
@@ -362,7 +367,7 @@ views.blog = function () {
     <div class="grid">
       ${BLOGPOSTS.map(p => `
         <a class="kaart post-kaart" href="#/blog/${p.slug}" style="text-decoration:none; color:inherit;">
-          <img class="afbeelding" src="${p.afbeelding}" alt="">
+          <img class="afbeelding" src="${postCover(p)}" alt="">
           <div class="inhoud">
             <div class="datum">${nldatum(p.datum)} · ${p.auteur}</div>
             <h3>${t(p.titel)}</h3>
@@ -380,7 +385,7 @@ views.blogPost = function (slug) {
       <a class="terug" href="#/blog">${t(TEKSTEN.terugNaarBlog)}</a>
       <h1>${t(p.titel)}</h1>
       <div class="meta">${nldatum(p.datum)} · ${p.auteur}</div>
-      <img class="afbeelding" src="${p.afbeelding}" alt="">
+      <img class="afbeelding" src="${postCover(p)}" alt="">
       <div class="tekst">${t(p.tekst)}</div>
     </article>`;
 };
