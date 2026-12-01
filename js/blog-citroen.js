@@ -5,13 +5,13 @@
 const CITROENPOSTS = [
   {
     slug: "citroenen-van-eigen-boom",
-    titel: { nl: "Citroenen van eigen boom: sukade en siroop", en: "Lemons from our own tree: succade and syrup" },
+    titel: { nl: "Citroenen van eigen boom: sukade en siroop", en: "Lemons from our own tree: candied peel and syrup" },
     datum: "2026-11-25",
     auteur: "Bertus",
     afbeelding: "images/20261125_160623_copy_1024x2216.jpg",
     inleiding: {
       nl: "Van een boompje in een blauwe pot naar de eerste oogst: acht citroenen. Vier werden sukade, en het restprodukt bleek het hoofdprodukt.",
-      en: "From a little tree in a blue pot to the first harvest: eight lemons. Four became succade, and the byproduct turned out to be the main product."
+      en: "From a little tree in a blue pot to the first harvest: eight lemons. Four became candied lemon peel, and the byproduct turned out to be the main product."
     },
     tekst: {
       nl: `<p>In de lente kocht ik een klein citroenboompje in een blauwe pot. Meer belofte dan boom, eerlijk gezegd. Toen hij in de zomer gewoon groeide, en tenslotte vruchten kreeg, besloot ik hem te behandelen als volwaardig lid van de tuin.</p>
@@ -22,7 +22,7 @@ const CITROENPOSTS = [
 <img class="afbeelding" src="images/20261125_174125_copy_1024x2216.jpg" alt="Citroenen en de ingekookte siroop" style="margin: 8px 0 16px;">`,
       en: `<p>In spring I bought a small lemon tree in a blue pot. More promise than tree, honestly. When it kept growing through the summer and eventually set fruit, I decided to treat it as a full member of the garden.</p>
 <p>Yesterday was the day: the harvest. Eight lemons on the tree — four picked, four left to hang a little longer. Not crates full, but real: lemons from our own soil.</p>
-<p>The four picked ones became slices, cooked in a simple 1:1 syrup and now drying on a baking tray. Succade — glossy, sweet, meant for panettone and for simply snacking on.</p>
+<p>The four picked ones became slices, cooked in a simple 1:1 syrup and now drying on a baking tray. Candied lemon peel — glossy, sweet, meant for panettone and for simply snacking on.</p>
 <img class="afbeelding" src="images/20261125_173049_copy_1024x473.jpg" alt="Lemon slices in sugar on the baking tray" style="margin: 8px 0 16px;">
 <p>And the syrup that was left? I cooked it down further. The byproduct turned out to be the main product: golden, sour and sweet at once.</p>
 <img class="afbeelding" src="images/20261125_174125_copy_1024x2216.jpg" alt="Lemons and the reduced syrup" style="margin: 8px 0 16px;">`
