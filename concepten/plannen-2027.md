@@ -1,14 +1,14 @@
 # CONCEPT — Blogpost "Plannen voor 2027"
 
-**STATUS:** concept, wacht op foto's van Bert. NOG NIET PLAATSEN.
+**STATUS:** concept, wacht op foto's van Bert (o.a. nieuwjaarsgroet als hoofdfoto). PLAATSEN TUSSEN KERST EN OUD EN NIEUW (rond 27-30 december 2026).
 Dit bestand wordt NIET door index.html geladen en is dus onzichtbaar op de site.
 Zodra de post live gaat: dit bestand verwijderen en de post in js/blog-plannen.js zetten
 (script-tag in index.html na blog-habanero.js).
 
 - Slug: `plannen-voor-2027`
-- Datum: 2026-12-01
+- Datum: de dag van plaatsen, tussen kerst en oud en nieuw (voorlopig 2026-12-27; uiteindelijke datum = plaatsingsdag)
 - Auteur: Bertus
-- Cover: images/blog-plannen.svg (nog te maken, stijl van blog-ceramiek.svg: 🎯 + onderschrift "plannen voor 2027")
+- Hoofdfoto/cover: een nieuwjaarsgroet-foto (Bert levert) i.p.v. de 🎯-SVG. Alleen als die er niet is: SVG-fallback met 🎯 + onderschrift "plannen voor 2027". Cover niet inline herhalen (conventie).
 - Foto's: Bert gaat nog foto's uploaden — plekken hieronder met [FOTO: ...] gemarkeerd
 
 ## Interne links (in beide talen)
