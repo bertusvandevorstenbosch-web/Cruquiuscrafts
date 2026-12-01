@@ -39,6 +39,11 @@ function postCover(p) {
   return typeof p.afbeelding === "object" ? p.afbeelding[taal] : p.afbeelding;
 }
 
+function leestijd(p) {
+  const woorden = t(p.tekst).replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(woorden / 200));
+}
+
 function contactBlok() {
   return `
       <div class="contact-blok">
@@ -175,10 +180,19 @@ const TEKSTEN = {
     nl: "De buurt maakt mee. Deel je verhaal op onze pagina Van de buurt.",
     en: "The neighbourhood makes things too. Share your story on our From the neighbourhood page."
   },
-  nietGevonden: {
-    nl: "Pagina niet gevonden. <a href=\"#/\">Terug naar home</a>",
-    en: "Page not found. <a href=\"#/\">Back to home</a>"
+  nietGevondenKop: { nl: "Pagina niet gevonden", en: "Page not found" },
+  nietGevondenTekst: {
+    nl: "De kippen hebben deze pagina begraven. Ze graven graag, en niet altijd op de juiste plek.",
+    en: "The chickens have buried this page. They love digging — just not always in the right spot."
   },
+  nietGevondenKnop: { nl: "Terug naar de voorpagina", en: "Back to the front page" },
+  nuOpHetErf: {
+    nl: "Nu op het erf: de moromi rijpt, de zeep hardt, de knoflook groeit stilletjes onder de grond — en de plannen voor 2027 liggen klaar.",
+    en: "Around the farm right now: the moromi is ripening, the soap is curing, the garlic is quietly growing underground — and the plans for 2027 are ready and waiting."
+  },
+  ouderePost: { nl: "← Ouder verhaal", en: "← Older story" },
+  nieuwerePost: { nl: "Nieuwer verhaal →", en: "Newer story →" },
+  minLezen: { nl: "min lezen", en: "min read" },
   contactVraag: { nl: "Vragen of iets bestellen?", en: "Questions or want to order?" },
   buurtThuisKnop: { nl: "Deel je verhaal →", en: "Share your story →" },
   nav: {
@@ -291,6 +305,8 @@ views.home = function () {
       <div class="grid">${inDeShop.map(productKaart).join("")}</div>
     </section>` : ""}
 
+    <div class="nu-op-het-erf">🌱 ${t(TEKSTEN.nuOpHetErf)}</div>
+
     <section class="sectie">
       <div class="sectie-kop"><h2>${t(TEKSTEN.vanHetBlog)}</h2><a href="#/blog">${t(TEKSTEN.alleVerhalen)}</a></div>
       <div class="grid">
@@ -379,15 +395,33 @@ views.blog = function () {
 
 views.blogPost = function (slug) {
   const p = BLOGPOSTS.find(x => x.slug === slug);
-  if (!p) return `<div class="leeg">${t(TEKSTEN.verhaalLeeg)}</div>`;
+  if (!p) return views.nietGevonden();
+  const idx = BLOGPOSTS.indexOf(p);
+  const nieuwer = BLOGPOSTS[idx - 1];
+  const ouder = BLOGPOSTS[idx + 1];
+  const nav = (nieuwer || ouder) ? `
+    <nav class="post-navigatie">
+      ${ouder ? `<a href="#/blog/${ouder.slug}">${t(TEKSTEN.ouderePost)}<br><strong>${t(ouder.titel)}</strong></a>` : "<span></span>"}
+      ${nieuwer ? `<a class="volgende" href="#/blog/${nieuwer.slug}">${t(TEKSTEN.nieuwerePost)}<br><strong>${t(nieuwer.titel)}</strong></a>` : ""}
+    </nav>` : "";
   return `
     <article class="artikel">
       <a class="terug" href="#/blog">${t(TEKSTEN.terugNaarBlog)}</a>
       <h1>${t(p.titel)}</h1>
-      <div class="meta">${nldatum(p.datum)} · ${p.auteur}</div>
-      <img class="afbeelding" src="${postCover(p)}" alt="">
+      <div class="meta">${nldatum(p.datum)} · ${p.auteur} · ${leestijd(p)} ${t(TEKSTEN.minLezen)}</div>
+      <img class="afbeelding" src="${postCover(p)}" alt="${t(p.titel)}">
       <div class="tekst">${t(p.tekst)}</div>
-    </article>`;
+    </article>${nav}`;
+};
+
+views.nietGevonden = function () {
+  return `
+    <div class="leeg">
+      <div style="font-size:52px;">🐔</div>
+      <h2>${t(TEKSTEN.nietGevondenKop)}</h2>
+      <p style="margin-top:10px;">${t(TEKSTEN.nietGevondenTekst)}</p>
+      <p style="margin-top:14px;"><a class="knop groen klein" href="#/">${t(TEKSTEN.nietGevondenKnop)}</a></p>
+    </div>`;
 };
 
 views.over = function () {
@@ -497,9 +531,10 @@ function render() {
   else if (delen[0] === "over" || delen[0] === "contact") html = taal === "en" ? views.overEn() : views.over();
   else if (delen[0] === "bedankt") html = views.bedankt();
   else if (delen[0] === "privacy") html = views.privacy();
-  else html = `<div class="leeg">${t(TEKSTEN.nietGevonden)}</div>`;
+  else html = views.nietGevonden();
 
   app.innerHTML = html;
+  app.querySelectorAll("img").forEach(i => { i.loading = "lazy"; });
   document.querySelectorAll("#nav a").forEach(a => {
     const href = a.getAttribute("href");
     const sleutel = href.replace(/^#\//, "") || "home";
