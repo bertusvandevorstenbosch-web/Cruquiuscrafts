@@ -16,7 +16,7 @@ Zodra de post live gaat: dit bestand verwijderen en de post in js/blog-plannen.j
     `views.blogPost` en de bloglijst moeten daarom bij plaatsen afbeeldingen met
     `typeof p.afbeelding === "object" ? p.afbeelding[taal] : p.afbeelding` oppakken.
     Cover niet inline herhalen (conventie). 🎯-SVG niet meer nodig.
-- Foto's: Bert gaat nog foto's uploaden — plekken hieronder met [FOTO: ...] gemarkeerd
+- Foto's: covers (nieuwjaarsgroet nl/en) + intro-foto's (kussenbox, kas) zijn binnen. Rest: optioneel.
 
 ## Interne links (in beide talen)
 
@@ -32,7 +32,10 @@ Zodra de post live gaat: dit bestand verwijderen en de post in js/blog-plannen.j
 
 Afgelopen januari begonnen we met een lijstje: alles wat er moet gebeuren rondom huis, tuin en schuur. Het is inmiddels december, en het lijstje heeft precies gedaan wat lijstjes doen: een deel is af, een deel schuift door. Wat er af is: [de kas met geïntegreerd kippenhok en nieuwe ren](#/blog/kas-aarde-en-bakken) staat er, en de kussenbox die ook als hangtafel functioneert is klaar. En het doorgeschoven deel? Dat staat hieronder — de allereerste editie van onze jaarlijkse opschuifdienst.
 
-[FOTO: kas met kippenhok en/of kussenbox-hangtafel — Bert uploadt nog]
+<img class="afbeelding" src="images/20260509_164637_copy_333x720.jpg" alt="De kussenbox, die ook als hangtafel functioneert" style="margin: 8px 0 16px;">
+<img class="afbeelding" src="images/IMG-20260520-WA0000_copy_1280x720.jpg" alt="De afgebouwde kas met geintegreerd kippenhok" style="margin: 8px 0 16px;">
+
+(Foto's in datumvolgorde: kussenbox 9 mei, kas 20 mei. Alt-teksten bovenaan checken op accenten zoals in de andere posts: "geïntegreerd".)
 
 ### Meegenomen van 2026
 
