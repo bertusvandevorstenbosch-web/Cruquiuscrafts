@@ -8,7 +8,14 @@ Zodra de post live gaat: dit bestand verwijderen en de post in js/blog-plannen.j
 - Slug: `plannen-voor-2027`
 - Datum: de dag van plaatsen, tussen kerst en oud en nieuw (voorlopig 2026-12-27; uiteindelijke datum = plaatsingsdag)
 - Auteur: Bertus
-- Hoofdfoto/cover: een nieuwjaarsgroet-foto (Bert levert) i.p.v. de 🎯-SVG. Alleen als die er niet is: SVG-fallback met 🎯 + onderschrift "plannen voor 2027". Cover niet inline herhalen (conventie).
+- Hoofdfoto/cover: **nieuwjaarsgroet, per taal** (Bert geleverd, verwerkt):
+  - NL: `images/blog-plannen-cover-nl.jpg` ("Wij wensen jullie een fijne en gezonde 2027 toe!")
+  - EN: `images/blog-plannen-cover-en.jpg` ("We wish you a Happy and Healthy 2027 — Cheers!")
+  - Beide 1254x1254 JPG, ±550 KB. Oorspronkelijke PNG's (3,3 MB, namen met spaties) zijn verwijderd.
+  - TECHNIEK: `afbeelding` wordt in deze post een object `{ nl: ..., en: ... }`;
+    `views.blogPost` en de bloglijst moeten daarom bij plaatsen afbeeldingen met
+    `typeof p.afbeelding === "object" ? p.afbeelding[taal] : p.afbeelding` oppakken.
+    Cover niet inline herhalen (conventie). 🎯-SVG niet meer nodig.
 - Foto's: Bert gaat nog foto's uploaden — plekken hieronder met [FOTO: ...] gemarkeerd
 
 ## Interne links (in beide talen)
