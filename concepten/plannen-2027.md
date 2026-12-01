@@ -10,7 +10,7 @@ Zodra de post live gaat: dit bestand verwijderen en de post in js/blog-plannen.j
 - Auteur: Bertus
 - Hoofdfoto/cover: **nieuwjaarsgroet, per taal** (Bert geleverd, verwerkt):
   - NL: `images/blog-plannen-cover-nl.jpg` ("Wij wensen jullie een fijne en gezonde 2027 toe!")
-  - EN: `images/blog-plannen-cover-en.jpg` ("We wish you a Happy and Healthy 2027 — Cheers!")
+  - EN: `images/blog-plannen-cover-en.jpg` ("We wish you a Happy and Healthy 2027 — Cheers!", kopregel volledig Engels: LOCAL - HANDCRAFTED - WITH PASSION; vervangen 30-11 de oudere kaart met Nederlandse kopregel)
   - Beide 1254x1254 JPG, ±550 KB. Oorspronkelijke PNG's (3,3 MB, namen met spaties) zijn verwijderd.
   - TECHNIEK: `afbeelding` wordt in deze post een object `{ nl: ..., en: ... }`;
     `views.blogPost` en de bloglijst moeten daarom bij plaatsen afbeeldingen met
