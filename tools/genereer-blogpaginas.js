@@ -52,6 +52,12 @@ function cover(p) {
   return basis + "/" + c;
 }
 
+// De knop komt uit js/instagram.js, dat hierboven samen met data.js is
+// ingelezen; in Node levert het gewoon de NL-versie van de knop op.
+function instagramKnop(p) {
+  return typeof CruquiusInstagram !== "undefined" ? CruquiusInstagram.knopHtml(p) : "";
+}
+
 function tekstMetAbsoluteAfbeeldingen(tekst) {
   return String(tekst).replace(/src="images\//g, 'src="' + basis + '/images/');
 }
@@ -109,6 +115,7 @@ function postPagina(p) {
       <a class="terug" href="${interactief}">&larr; dit verhaal op de site</a>
       <h1>${escapeHtml(titel)}</h1>
       <div class="meta">${nldatum(p.datum)} &middot; ${escapeHtml(p.auteur)} &middot; ${leestijd(p.tekst.nl)} min lezen</div>
+      <div class="post-acties">${instagramKnop(p)}</div>
       <img class="afbeelding" src="${cover(p)}" alt="${escapeHtml(titel)}">
       <div class="tekst">${tekst}</div>
     </article>
@@ -121,6 +128,7 @@ function postPagina(p) {
     <div><strong>Cruquius Crafts</strong> &mdash; urban boerderij in Cruquius</div>
     <div class="footer-tag">Handgemaakt &middot; Seizoensgebonden &middot; Soms mislukt</div>
   </footer>
+  <script src="/js/instagram.js"></script>
 </body>
 </html>
 `;
