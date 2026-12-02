@@ -86,22 +86,6 @@ function blogLijstHtml() {
   return `${regel}<div class="grid">${posts.map(postKaart).join("")}</div>`;
 }
 
-// De verhalen op de plattegrond van het erf. Nieuwe plek? Voeg hier een
-// regel toe en teken hem in views.erf (SVG) \u2014 de legenda loopt automatisch mee.
-const ERF_VERHALEN = [
-  { slug: "kas-aarde-en-bakken", label: { nl: "Kas & kippenhok", en: "Greenhouse & coop" } },
-  { slug: "citroenen-van-eigen-boom", label: { nl: "Citroenenboom (in de kas)", en: "Lemon tree (in the greenhouse)" } },
-  { slug: "zeep-uit-de-schuur", label: { nl: "Garage", en: "Garage" } },
-  { slug: "de-aardbeienmuur", label: { nl: "Aardbeienmuur", en: "Strawberry wall" } },
-  { slug: "knoflook-de-grond-in", label: { nl: "Knoflookbed", en: "Garlic bed" } },
-  { slug: "eerste-seizoen", label: { nl: "Verhoogde bedden", en: "Raised beds" } }
-];
-
-function erfLabel(slug) {
-  const v = ERF_VERHALEN.find(x => x.slug === slug);
-  return v ? t(v.label) : slug;
-}
-
 function postCover(p) {
   // Een post mag een afbeelding als object {nl, en} hebben (taalbewuste cover).
   return typeof p.afbeelding === "object" ? p.afbeelding[taal] : p.afbeelding;
@@ -229,11 +213,6 @@ const TEKSTEN = {
   blogZoek: { nl: "Zoek in de verhalen…", en: "Search the stories…" },
   blogResultaatVoor: { nl: "1 verhaal gevonden voor", en: "1 story found for" },
   blogResultatenVoor: { nl: "verhalen gevonden voor", en: "stories found for" },
-  erfKop: { nl: "Het erf", en: "The plot" },
-  erfIntro: {
-    nl: "Een plattegrond van ons erf, op de echte schaal: 10 meter breed en zo'n 40 meter diep. Alles wat aanklikbaar is, heeft een verhaal. We tekenen hem stap voor stap verder.",
-    en: "A map of our plot, at true scale: 10 metres wide and about 40 metres deep. Everything you can click has a story. We're drawing it step by step."
-  },
   blogZoekLeeg: {
     nl: "Geen verhalen gevonden die hierop passen. Probeer een ander woord — of zoek gewoon even mee met de kippen in de compost.",
     en: "No stories match that. Try a different word — or go rummaging through the compost with the chickens."
@@ -280,7 +259,6 @@ const TEKSTEN = {
     winkel: { nl: "Winkel", en: "Shop" },
     workshops: { nl: "Workshops", en: "Workshops" },
     blog: { nl: "Blog", en: "Blog" },
-    erf: { nl: "Het erf", en: "The plot" },
     buurt: { nl: "Van de buurt", en: "From the neighbourhood" },
     over: { nl: "Over ons", en: "About us" },
     contact: { nl: "Contact", en: "Contact" }
@@ -458,56 +436,6 @@ views.blog = function () {
     <div id="blog-lijst">${blogLijstHtml()}</div>`;
 };
 
-views.erf = function () {
-  const svgHotspot = (slug, inhoud) => `
-      <a class="erf-hotspot" href="#/blog/${slug}" aria-label="${erfLabel(slug)}">
-        <g>${inhoud}</g>
-      </a>`;
-  // Schaal: 1 meter = 15 px. Erf is 10 m breed (x) en 40 m diep (y, huis onderaan).
-  // Plot-lokaal naar canvas: x_px = 70 + meter * 15, y_px = 30 + (40 - afstand_tot_huis) * 15.
-  return `
-    <div class="sectie-kop"><h2>${t(TEKSTEN.erfKop)}</h2></div>
-    <p style="max-width:640px; color:var(--grijs); margin-bottom:20px;">
-      ${t(TEKSTEN.erfIntro)}</p>
-    <div class="erf-kaart">
-      <svg viewBox="0 0 340 780" role="img" xmlns="http://www.w3.org/2000/svg">
-        <title>${t(TEKSTEN.erfKop)}</title>
-        <rect x="70" y="30" width="150" height="600" fill="#eef3ea" stroke="#3d5a3d" stroke-width="7" stroke-dasharray="12 7" stroke-linecap="round"/>
-        <g stroke="#e4ddcf" stroke-width="1">
-          <line x1="70" y1="105" x2="220" y2="105"/>
-          <line x1="70" y1="180" x2="220" y2="180"/>
-          <line x1="70" y1="255" x2="220" y2="255"/>
-          <line x1="70" y1="330" x2="220" y2="330"/>
-          <line x1="70" y1="405" x2="220" y2="405"/>
-          <line x1="70" y1="480" x2="220" y2="480"/>
-          <line x1="70" y1="555" x2="220" y2="555"/>
-        </g>
-        <g stroke="#6f6f64" stroke-width="1.5">
-          <line x1="62" y1="180" x2="70" y2="180"/>
-          <line x1="62" y1="330" x2="70" y2="330"/>
-          <line x1="62" y1="480" x2="70" y2="480"/>
-          <line x1="62" y1="630" x2="70" y2="630"/>
-        </g>
-        <g class="klein-text">
-          <text class="klein" x="56" y="184" text-anchor="end">10</text>
-          <text class="klein" x="56" y="334" text-anchor="end">20</text>
-          <text class="klein" x="56" y="484" text-anchor="end">30</text>
-          <text class="klein" x="56" y="634" text-anchor="end">40 m</text>
-        </g>
-        <g>
-          <rect x="130" y="630" width="90" height="75" fill="#f4efe6" stroke="#2c3e2c" stroke-width="2.5"/>
-          <text class="klein" x="175" y="674" text-anchor="middle">${t({ nl: "Huis", en: "House" })}</text>
-        </g>
-        ${svgHotspot("zeep-uit-de-schuur", `
-          <rect class="erf-vlak" x="85" y="465" width="45" height="135" fill="#f4efe6" stroke="#2c3e2c" stroke-width="2.5"/>
-          <text transform="rotate(-90 107 533)" x="107" y="533" text-anchor="middle">${erfLabel("zeep-uit-de-schuur")}</text>`)}
-      </svg>
-    </div>
-    <ul class="erf-legenda">
-      ${ERF_VERHALEN.map(v => `<li><a href="#/blog/${v.slug}">${t(v.label)}</a></li>`).join("")}
-    </ul>`;
-};
-
 views.blogPost = function (slug) {
   const p = BLOGPOSTS.find(x => x.slug === slug);
   if (!p) return views.nietGevonden();
@@ -643,7 +571,6 @@ function render() {
   else if (delen[0] === "buurt") html = views.buurt();
   else if (delen[0] === "blog" && delen[1]) html = views.blogPost(delen[1]);
   else if (delen[0] === "blog") html = views.blog();
-  else if (delen[0] === "erf") html = views.erf();
   else if (delen[0] === "over" || delen[0] === "contact") html = taal === "en" ? views.overEn() : views.over();
   else if (delen[0] === "bedankt") html = views.bedankt();
   else if (delen[0] === "privacy") html = views.privacy();
