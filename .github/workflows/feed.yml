@@ -1,0 +1,29 @@
+name: RSS-feed bijwerken
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "js/**"
+      - "index.html"
+      - "tools/genereer-feed.js"
+      - ".github/workflows/feed.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: node tools/genereer-feed.js
+      - name: Commit feed.xml als hij veranderde
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feed.xml
+          git diff --cached --quiet || (git commit -m "RSS-feed bijgewerkt" && git push)
