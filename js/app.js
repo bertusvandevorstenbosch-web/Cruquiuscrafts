@@ -86,6 +86,22 @@ function blogLijstHtml() {
   return `${regel}<div class="grid">${posts.map(postKaart).join("")}</div>`;
 }
 
+// De verhalen op de plattegrond van het erf. Nieuwe plek? Voeg hier een
+// regel toe en teken hem in views.erf (SVG) \u2014 de legenda loopt automatisch mee.
+const ERF_VERHALEN = [
+  { slug: "eerste-seizoen", label: { nl: "Verhoogde bedden", en: "Raised beds" } },
+  { slug: "kas-aarde-en-bakken", label: { nl: "Kas & kippenhok", en: "Greenhouse & coop" } },
+  { slug: "de-aardbeienmuur", label: { nl: "Aardbeienmuur", en: "Strawberry wall" } },
+  { slug: "zeep-uit-de-schuur", label: { nl: "Schuur", en: "Shed" } },
+  { slug: "knoflook-de-grond-in", label: { nl: "Knoflookbed", en: "Garlic bed" } },
+  { slug: "citroenen-van-eigen-boom", label: { nl: "Citroenenboom", en: "Lemon tree" } }
+];
+
+function erfLabel(slug) {
+  const v = ERF_VERHALEN.find(x => x.slug === slug);
+  return v ? t(v.label) : slug;
+}
+
 function postCover(p) {
   // Een post mag een afbeelding als object {nl, en} hebben (taalbewuste cover).
   return typeof p.afbeelding === "object" ? p.afbeelding[taal] : p.afbeelding;
@@ -213,6 +229,11 @@ const TEKSTEN = {
   blogZoek: { nl: "Zoek in de verhalen…", en: "Search the stories…" },
   blogResultaatVoor: { nl: "1 verhaal gevonden voor", en: "1 story found for" },
   blogResultatenVoor: { nl: "verhalen gevonden voor", en: "stories found for" },
+  erfKop: { nl: "Het erf", en: "The plot" },
+  erfIntro: {
+    nl: "Een plattegrond van ons erf. Alles wat aanklikbaar is, heeft een verhaal \u2014 van de kas die in zes weken avonduren verscheen tot de muur vol aardbeien. Niet op schaal getekend: de schuur is in het echt nog indrukwekkender.",
+    en: "A map of our plot. Everything you can click has a story \u2014 from the greenhouse that appeared in six weeks of evenings and weekends to the wall full of strawberries. Not drawn to scale: the shed is even more impressive in real life."
+  },
   blogZoekLeeg: {
     nl: "Geen verhalen gevonden die hierop passen. Probeer een ander woord — of zoek gewoon even mee met de kippen in de compost.",
     en: "No stories match that. Try a different word — or go rummaging through the compost with the chickens."
@@ -259,6 +280,7 @@ const TEKSTEN = {
     winkel: { nl: "Winkel", en: "Shop" },
     workshops: { nl: "Workshops", en: "Workshops" },
     blog: { nl: "Blog", en: "Blog" },
+    erf: { nl: "Het erf", en: "The plot" },
     buurt: { nl: "Van de buurt", en: "From the neighbourhood" },
     over: { nl: "Over ons", en: "About us" },
     contact: { nl: "Contact", en: "Contact" }
@@ -436,6 +458,79 @@ views.blog = function () {
     <div id="blog-lijst">${blogLijstHtml()}</div>`;
 };
 
+views.erf = function () {
+  const svgHotspot = (slug, inhoud) => `
+      <a class="erf-hotspot" href="#/blog/${slug}" aria-label="${erfLabel(slug)}">
+        <g>${inhoud}</g>
+      </a>`;
+  return `
+    <div class="sectie-kop"><h2>${t(TEKSTEN.erfKop)}</h2></div>
+    <p style="max-width:640px; color:var(--grijs); margin-bottom:20px;">
+      ${t(TEKSTEN.erfIntro)}</p>
+    <div class="erf-kaart">
+      <svg viewBox="0 0 840 540" role="img" xmlns="http://www.w3.org/2000/svg">
+        <title>${t(TEKSTEN.erfKop)}</title>
+        <rect x="10" y="10" width="820" height="520" rx="16" fill="#eef3ea" stroke="#3d5a3d" stroke-width="9" stroke-dasharray="16 9" stroke-linecap="round"/>
+        <g fill="none" stroke="#ddd2b6" stroke-width="14" stroke-linecap="round">
+          <path d="M 300 430 C 345 385 385 340 425 300"/>
+          <path d="M 425 300 C 465 250 500 205 545 175"/>
+          <path d="M 425 300 C 490 320 570 340 640 365"/>
+          <path d="M 140 385 C 140 330 220 300 300 290"/>
+        </g>
+        ${svgHotspot("eerste-seizoen", `
+          <rect class="erf-vlak" x="62" y="80" width="86" height="54" rx="8" fill="#c96f4a" fill-opacity="0.22" stroke="#c96f4a" stroke-width="2.5"/>
+          <rect class="erf-vlak" x="166" y="80" width="86" height="54" rx="8" fill="#c96f4a" fill-opacity="0.22" stroke="#c96f4a" stroke-width="2.5"/>
+          <rect class="erf-vlak" x="62" y="156" width="86" height="54" rx="8" fill="#c96f4a" fill-opacity="0.22" stroke="#c96f4a" stroke-width="2.5"/>
+          <rect class="erf-vlak" x="166" y="156" width="86" height="54" rx="8" fill="#c96f4a" fill-opacity="0.22" stroke="#c96f4a" stroke-width="2.5"/>
+          <text x="157" y="245" text-anchor="middle">${erfLabel("eerste-seizoen")}</text>`)}
+        ${svgHotspot("knoflook-de-grond-in", `
+          <rect class="erf-vlak" x="274" y="84" width="64" height="40" rx="8" fill="#3d5a3d" fill-opacity="0.16" stroke="#3d5a3d" stroke-width="2.5"/>
+          <text class="klein" x="306" y="146" text-anchor="middle">${erfLabel("knoflook-de-grond-in")}</text>`)}
+        ${svgHotspot("citroenen-van-eigen-boom", `
+          <circle class="erf-vlak" cx="380" cy="130" r="28" fill="#3d5a3d" fill-opacity="0.75"/>
+          <circle cx="371" cy="123" r="3.5" fill="#e2b93b"/>
+          <circle cx="388" cy="132" r="3.5" fill="#e2b93b"/>
+          <circle cx="379" cy="141" r="3.5" fill="#e2b93b"/>
+          <rect class="erf-vlak" x="363" y="156" width="34" height="24" rx="5" fill="#a85636"/>
+          <text x="380" y="208" text-anchor="middle">${erfLabel("citroenen-van-eigen-boom")}</text>`)}
+        ${svgHotspot("kas-aarde-en-bakken", `
+          <rect class="erf-vlak" x="470" y="60" width="185" height="112" rx="8" fill="#ffffff" stroke="#3d5a3d" stroke-width="2.5"/>
+          <line x1="470" y1="88" x2="655" y2="88" stroke="#e4ddcf" stroke-width="2"/>
+          <line x1="470" y1="116" x2="655" y2="116" stroke="#e4ddcf" stroke-width="2"/>
+          <line x1="470" y1="144" x2="655" y2="144" stroke="#e4ddcf" stroke-width="2"/>
+          <text x="562" y="120" text-anchor="middle">${t({ nl: "Kas", en: "Greenhouse" })}</text>
+          <rect class="erf-vlak" x="674" y="58" width="92" height="52" rx="8" fill="#c96f4a" fill-opacity="0.4" stroke="#a85636" stroke-width="2.5"/>
+          <text class="klein" x="720" y="100" text-anchor="middle">${t({ nl: "Kippenhok", en: "Coop" })}</text>
+          <rect class="erf-vlak" x="668" y="126" width="108" height="66" rx="8" fill="none" stroke="#3d5a3d" stroke-width="2.5" stroke-dasharray="7 6"/>`)}
+        ${svgHotspot("zeep-uit-de-schuur", `
+          <rect class="erf-vlak" x="640" y="362" width="132" height="92" rx="8" fill="#f4efe6" stroke="#2c3e2c" stroke-width="2.5"/>
+          <rect x="748" y="388" width="18" height="50" rx="3" fill="#ddd2b6"/>
+          <text x="696" y="414" text-anchor="middle">${erfLabel("zeep-uit-de-schuur")}</text>`)}
+        <g>
+          <rect x="62" y="392" width="158" height="108" rx="8" fill="#f4efe6" stroke="#2c3e2c" stroke-width="2.5"/>
+          <rect x="176" y="368" width="16" height="26" rx="3" fill="#a85636"/>
+          <text class="klein" x="141" y="452" text-anchor="middle">${t({ nl: "Huis", en: "House" })}</text>
+          <rect x="238" y="432" width="112" height="68" rx="8" fill="#e8dfc9" stroke="#d8cdb0" stroke-width="2"/>
+          <text class="klein" x="294" y="472" text-anchor="middle">${t({ nl: "Terras", en: "Terrace" })}</text>
+        </g>
+        ${svgHotspot("de-aardbeienmuur", `
+          <rect class="erf-vlak" x="228" y="298" width="28" height="100" rx="6" fill="#c96f4a" fill-opacity="0.55" stroke="#a85636" stroke-width="2.5"/>
+          <line x1="232" y1="323" x2="252" y2="323" stroke="#a85636" stroke-width="1.5"/>
+          <line x1="232" y1="343" x2="252" y2="343" stroke="#a85636" stroke-width="1.5"/>
+          <line x1="232" y1="363" x2="252" y2="363" stroke="#a85636" stroke-width="1.5"/>
+          <line x1="232" y1="383" x2="252" y2="383" stroke="#a85636" stroke-width="1.5"/>
+          <text x="268" y="336">${erfLabel("de-aardbeienmuur")}</text>`)}
+        <g>
+          <circle cx="425" cy="435" r="25" fill="#8a7a55" fill-opacity="0.25" stroke="#8a7a55" stroke-width="2" stroke-dasharray="5 5"/>
+          <text class="klein" x="425" y="482" text-anchor="middle">${t({ nl: "Compost", en: "Compost" })}</text>
+        </g>
+      </svg>
+    </div>
+    <ul class="erf-legenda">
+      ${ERF_VERHALEN.map(v => `<li><a href="#/blog/${v.slug}">${t(v.label)}</a></li>`).join("")}
+    </ul>`;
+};
+
 views.blogPost = function (slug) {
   const p = BLOGPOSTS.find(x => x.slug === slug);
   if (!p) return views.nietGevonden();
@@ -571,6 +666,7 @@ function render() {
   else if (delen[0] === "buurt") html = views.buurt();
   else if (delen[0] === "blog" && delen[1]) html = views.blogPost(delen[1]);
   else if (delen[0] === "blog") html = views.blog();
+  else if (delen[0] === "erf") html = views.erf();
   else if (delen[0] === "over" || delen[0] === "contact") html = taal === "en" ? views.overEn() : views.over();
   else if (delen[0] === "bedankt") html = views.bedankt();
   else if (delen[0] === "privacy") html = views.privacy();
