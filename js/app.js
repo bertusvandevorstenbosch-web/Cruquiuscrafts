@@ -34,6 +34,58 @@ function nldatum(iso) {
 // Contactblok: formulier + direct-mailen-regel. Als functie zodat de labels
 // mee-wisselen van taal (het Engelse Over ons is een const die maar één keer
 // wordt opgebouwd, dus het formulier mag daar niet statisch in staan).
+// Blog-zoekterm blijft staan tijdens het bladeren door posts; het veld toont hem.
+let blogZoekterm = "";
+
+// Zoeken zonder gedoe met accenten: "kas" vindt ook "kassen", "smaakt" blijft "smaakt".
+function zoekNormaal(s) {
+  return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+function zoekWoorden(s) {
+  return zoekNormaal(String(s || "").replace(/<[^>]+>/g, " ")).split(/[^a-z0-9]+/).filter(Boolean);
+}
+
+function zoekWoordMatcht(q, w) {
+  return w.startsWith(q) || (w.length >= 3 && q.startsWith(w))
+    || (q.length >= 4 && w.length >= 4 && q.slice(0, 4) === w.slice(0, 4))
+    || (q.length >= 4 && w.replace(/(en|s)$/, "").startsWith(q))
+    || (w.length >= 4 && q.replace(/(en|s)$/, "").startsWith(w));
+}
+
+function postMatcht(p, term) {
+  const vraag = zoekNormaal(term).split(/\s+/).filter(Boolean);
+  if (!vraag.length) return true;
+  const hooi = zoekWoorden([p.titel, p.inleiding, p.tekst].map(x => t(x)).join(" "));
+  return vraag.every(q => hooi.some(w => zoekWoordMatcht(q, w)));
+}
+
+function ontsnapHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function postKaart(p) {
+  return `
+        <a class="kaart post-kaart" href="#/blog/${p.slug}" style="text-decoration:none; color:inherit;">
+          <img class="afbeelding" src="${postCover(p)}" alt="">
+          <div class="inhoud">
+            <div class="datum">${nldatum(p.datum)} · ${p.auteur}</div>
+            <h3>${t(p.titel)}</h3>
+            <p class="beschrijving">${t(p.inleiding)}</p>
+          </div>
+        </a>`;
+}
+
+function blogLijstHtml() {
+  const term = blogZoekterm.trim();
+  const posts = BLOGPOSTS.filter(p => postMatcht(p, term));
+  if (term && !posts.length) return `<div class="leeg">${t(TEKSTEN.blogZoekLeeg)}</div>`;
+  const regel = !term ? "" : posts.length === 1
+    ? `<p class="blog-resultaten">${t(TEKSTEN.blogResultaatVoor)} '${ontsnapHtml(term)}'</p>`
+    : `<p class="blog-resultaten">${posts.length} ${t(TEKSTEN.blogResultatenVoor)} '${ontsnapHtml(term)}'</p>`;
+  return `${regel}<div class="grid">${posts.map(postKaart).join("")}</div>`;
+}
+
 function postCover(p) {
   // Een post mag een afbeelding als object {nl, en} hebben (taalbewuste cover).
   return typeof p.afbeelding === "object" ? p.afbeelding[taal] : p.afbeelding;
@@ -158,6 +210,13 @@ const TEKSTEN = {
     en: "Come visit the farm. Groups are small, so sign up in time by email."
   },
   blogKop: { nl: "Blog", en: "Blog" },
+  blogZoek: { nl: "Zoek in de verhalen…", en: "Search the stories…" },
+  blogResultaatVoor: { nl: "1 verhaal gevonden voor", en: "1 story found for" },
+  blogResultatenVoor: { nl: "verhalen gevonden voor", en: "stories found for" },
+  blogZoekLeeg: {
+    nl: "Geen verhalen gevonden die hierop passen. Probeer een ander woord — of zoek gewoon even mee met de kippen in de compost.",
+    en: "No stories match that. Try a different word — or go rummaging through the compost with the chickens."
+  },
   overKop: { nl: "Over ons", en: "About us" },
   verhaalLeeg: { nl: "Dit verhaal bestaat niet (meer).", en: "This story no longer exists." },
   winkelLeeg: { nl: "De winkel is nog even leeg. Zodra de werkplaats of de keuken iets nieuws oplevert, vind je het hier — of stel gerust alvast iets voor per mail.", en: "The shop is empty for now. As soon as the workshop or the kitchen produces something new, you'll find it here — or feel free to already reach out by email." },
@@ -360,17 +419,7 @@ views.buurt = function () {
     <p style="max-width:640px; color:var(--grijs); margin-bottom:20px;">
       ${t(TEKSTEN.buurtIntro)}</p>
     ${posts.length ? `
-    <div class="grid">
-      ${posts.map(p => `
-        <a class="kaart post-kaart" href="#/blog/${p.slug}" style="text-decoration:none; color:inherit;">
-          <img class="afbeelding" src="${postCover(p)}" alt="">
-          <div class="inhoud">
-            <div class="datum">${nldatum(p.datum)} · ${p.auteur}</div>
-            <h3>${t(p.titel)}</h3>
-            <p class="beschrijving">${t(p.inleiding)}</p>
-          </div>
-        </a>`).join("")}
-    </div>` : ""}
+    <div class="grid">${posts.map(postKaart).join("")}</div>` : ""}
     <div class="leeg" style="margin-top: ${posts.length ? "26px" : "0"};">
       <p>${t(TEKSTEN.buurtLeeg)}</p>
       ${contactFormulier(t(TEKSTEN.formulierOnderwerpBuurt), t(TEKSTEN.formulierBerichtBuurt), t(TEKSTEN.buurtBericht), true)}
@@ -380,17 +429,11 @@ views.buurt = function () {
 views.blog = function () {
   return `
     <div class="sectie-kop"><h2>${t(TEKSTEN.blogKop)}</h2></div>
-    <div class="grid">
-      ${BLOGPOSTS.map(p => `
-        <a class="kaart post-kaart" href="#/blog/${p.slug}" style="text-decoration:none; color:inherit;">
-          <img class="afbeelding" src="${postCover(p)}" alt="">
-          <div class="inhoud">
-            <div class="datum">${nldatum(p.datum)} · ${p.auteur}</div>
-            <h3>${t(p.titel)}</h3>
-            <p class="beschrijving">${t(p.inleiding)}</p>
-          </div>
-        </a>`).join("")}
-    </div>`;
+    <div class="blog-zoek">
+      <input id="blog-zoekveld" type="search" autocomplete="off" spellcheck="false"
+        placeholder="${t(TEKSTEN.blogZoek)}" value="${ontsnapHtml(blogZoekterm)}">
+    </div>
+    <div id="blog-lijst">${blogLijstHtml()}</div>`;
 };
 
 views.blogPost = function (slug) {
@@ -535,6 +578,14 @@ function render() {
 
   app.innerHTML = html;
   app.querySelectorAll("img").forEach(i => { i.loading = "lazy"; });
+  const zoekveld = document.getElementById("blog-zoekveld");
+  if (zoekveld) {
+    zoekveld.addEventListener("input", () => {
+      blogZoekterm = zoekveld.value;
+      const lijst = document.getElementById("blog-lijst");
+      if (lijst) lijst.innerHTML = blogLijstHtml();
+    });
+  }
   document.querySelectorAll("#nav a").forEach(a => {
     const href = a.getAttribute("href");
     const sleutel = href.replace(/^#\//, "") || "home";
