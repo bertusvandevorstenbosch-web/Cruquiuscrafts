@@ -625,7 +625,11 @@ function zetThemaKnop() {
   if (meta) meta.setAttribute("content", huidigeThema() === "donker" ? "#141c14" : "#3d5a3d");
 }
 
-document.getElementById("thema-knop").addEventListener("click", () => {
+// Alleen koppelen als de knop in de HTML zit: tijdens het uitrollen kan een
+// telefoon nog een oude index.html uit cache hebben, en dan mag de rest van
+// app.js niet crashen op een ontbrekend element.
+const themaKnop = document.getElementById("thema-knop");
+if (themaKnop) themaKnop.addEventListener("click", () => {
   const nieuw = huidigeThema() === "donker" ? "licht" : "donker";
   document.documentElement.setAttribute("data-thema", nieuw);
   try {
