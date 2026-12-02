@@ -10,6 +10,26 @@
   --grijs: #6f6f64;
   --rand: #e4ddcf;
   --wit: #ffffff;
+  --kop-bg: #2c3e2c;
+  color-scheme: light;
+}
+
+/* Donkere weergave: alleen de variabelen wisselen, alles eronder volgt vanzelf.
+   De keuze staat in localStorage (cruquiuscrafts-thema) en wordt in index.html
+   al vóór de eerste render op <html> gezet, zodat de site niet eerst licht flitst. */
+:root[data-thema="donker"] {
+  --donker: #e8e4d8;
+  --groen: #7ea87e;
+  --groen-licht: #26332a;
+  --terracotta: #d08a63;
+  --terracotta-donker: #c96f4a;
+  --achtergrond: #1b1b16;
+  --tekst: #e5e1d4;
+  --grijs: #a3a094;
+  --rand: #3a3a30;
+  --wit: #252520;
+  --kop-bg: #141c14;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,7 +47,7 @@ a { color: var(--groen); }
 
 /* header */
 .site-header {
-  background: var(--donker);
+  background: var(--kop-bg);
   color: var(--zand);
   padding: 12px 20px;
   display: flex;
@@ -257,7 +277,7 @@ main { max-width: 960px; margin: 0 auto; padding: 24px 18px 60px; }
 
 /* footer */
 .site-footer {
-  background: var(--donker);
+  background: var(--kop-bg);
   color: #b9c4b0;
   padding: 26px 20px;
   text-align: center;
@@ -298,7 +318,7 @@ main { max-width: 960px; margin: 0 auto; padding: 24px 18px 60px; }
   padding: 12px 16px;
   margin-bottom: 24px;
   font-style: italic;
-  color: #6f6f64;
+  color: var(--grijs);
 }
 
 /* Vorige/volgende navigatie onder blogposts */
@@ -325,3 +345,9 @@ main { max-width: 960px; margin: 0 auto; padding: 24px 18px 60px; }
   display: inline-block;
   margin-top: 2px;
 }
+
+/* Donker: paar plekken met hardcoded lichte kleuren hebben een eigen override nodig */
+:root[data-thema="donker"] .knop.licht { color: #2c3e2c; }
+:root[data-thema="donker"] .knop.groen { color: #16211a; }
+:root[data-thema="donker"] .badge.terracotta { background: #3d2f28; color: #d08a63; }
+:root[data-thema="donker"] .badge.uit { background: #33332c; color: #8a8a80; }

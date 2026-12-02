@@ -613,6 +613,27 @@ function zetTaalKnop() {
   knop.textContent = taal === "nl" ? "EN" : "NL";
 }
 
+function huidigeThema() {
+  return document.documentElement.getAttribute("data-thema") === "donker" ? "donker" : "licht";
+}
+
+function zetThemaKnop() {
+  const knop = document.getElementById("thema-knop");
+  if (!knop) return;
+  knop.textContent = huidigeThema() === "donker" ? "☀️" : "🌙";
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", huidigeThema() === "donker" ? "#141c14" : "#3d5a3d");
+}
+
+document.getElementById("thema-knop").addEventListener("click", () => {
+  const nieuw = huidigeThema() === "donker" ? "licht" : "donker";
+  document.documentElement.setAttribute("data-thema", nieuw);
+  try {
+    localStorage.setItem("cruquiuscrafts-thema", nieuw);
+  } catch (e) {}
+  zetThemaKnop();
+});
+
 document.getElementById("taal-knop").addEventListener("click", () => {
   taal = taal === "nl" ? "en" : "nl";
   try {
@@ -624,4 +645,5 @@ document.getElementById("taal-knop").addEventListener("click", () => {
 
 window.addEventListener("hashchange", render);
 zetTaalKnop();
+zetThemaKnop();
 render();
