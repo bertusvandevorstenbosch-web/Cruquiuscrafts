@@ -355,7 +355,7 @@ main { max-width: 960px; margin: 0 auto; padding: 24px 18px 60px; }
 /* Instagram-knop en -venster */
 .post-acties { margin: 14px 0 4px; }
 .ig-venster {
-  position: fixed; inset: 0; z-index: 999;
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 999;
   background: rgba(20,28,20,0.6);
   display: flex; align-items: center; justify-content: center;
   padding: 16px;

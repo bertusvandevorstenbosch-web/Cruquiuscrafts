@@ -12,7 +12,7 @@
 
   var TEKSTEN = {
     nl: {
-      knop: "\ud83d\udcfa Instagram-post maken",
+      knop: "\ud83d\udcf8 Instagram-post maken",
       kop: "Instagram-post maken",
       download: "\ud83d\udcbe Afbeelding downloaden",
       kopieer: "\ud83d\udccb Tekst kopi\u00ebren",
@@ -232,8 +232,8 @@
 
   var CruquiusInstagram = {
     knopHtml: function (p) {
-      return '<button type="button" class="knop groen klein ig-knop" onclick="CruquiusInstagram.open(\'' +
-        p.slug + "')\">" + teksten().knop + "</button>";
+      return '<button type="button" class="knop groen klein ig-knop" data-post="' +
+        p.slug + '">' + teksten().knop + "</button>";
     },
     open: function (slug) {
       var p = (typeof BLOGPOSTS !== "undefined" ? BLOGPOSTS : []).find(function (x) { return x.slug === slug; });
@@ -241,6 +241,19 @@
     }
   };
 
-  globalThis.CruquiusInstagram = CruquiusInstagram;
   if (typeof window !== "undefined") window.CruquiusInstagram = CruquiusInstagram;
+
+  // Eén click-listener voor alle knoppen, ook knoppen die later in de pagina
+  // worden gezet (de hash-versie van de site bouwt de artikelweergave opnieuw
+  // op bij elke navigatie). Bewust zonder inline onclick: sommige browsers en
+  // privacy-extensies blokkeren die.
+  try {
+    if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+      document.addEventListener("click", function (e) {
+        var doel = e.target;
+        var knop = doel && doel.closest ? doel.closest(".ig-knop") : null;
+        if (knop) CruquiusInstagram.open(knop.getAttribute("data-post"));
+      });
+    }
+  } catch (e) {}
 })();

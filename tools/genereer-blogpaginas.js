@@ -55,7 +55,9 @@ function cover(p) {
 // De knop komt uit js/instagram.js, dat hierboven samen met data.js is
 // ingelezen; in Node levert het gewoon de NL-versie van de knop op.
 function instagramKnop(p) {
-  return typeof CruquiusInstagram !== "undefined" ? CruquiusInstagram.knopHtml(p) : "";
+  const hulp = (typeof window !== "undefined" && window.CruquiusInstagram) ||
+    (typeof CruquiusInstagram !== "undefined" && CruquiusInstagram);
+  return hulp ? hulp.knopHtml(p) : "";
 }
 
 function tekstMetAbsoluteAfbeeldingen(tekst) {
