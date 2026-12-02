@@ -210,6 +210,33 @@ main { max-width: 960px; margin: 0 auto; padding: 24px 18px 60px; }
 }
 .contact-blok a { font-weight: 600; }
 
+/* plattegrond erf */
+.erf-kaart { max-width: 760px; margin: 0 auto 10px; }
+.erf-kaart svg { width: 100%; height: auto; display: block; }
+.erf-kaart text {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  fill: var(--donker);
+}
+.erf-kaart text.klein { font-size: 12.5px; fill: var(--grijs); }
+.erf-hotspot { cursor: pointer; outline: none; }
+.erf-hotspot .erf-vlak { transition: stroke 0.15s, stroke-width 0.15s; }
+.erf-hotspot:hover .erf-vlak,
+.erf-hotspot:focus-visible .erf-vlak { stroke: var(--terracotta-donker); stroke-width: 4; }
+.erf-hotspot:hover text,
+.erf-hotspot:focus-visible text { fill: var(--terracotta-donker); }
+.erf-legenda {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 8px 18px;
+  max-width: 760px;
+  margin: 16px auto 0;
+  padding: 0;
+}
+.erf-legenda a { text-decoration: none; }
+.erf-legenda a:hover { text-decoration: underline; }
+
 /* zoekveld blog */
 .blog-zoek { max-width: 420px; margin: -6px 0 20px; }
 .blog-zoek input {
