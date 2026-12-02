@@ -55,3 +55,22 @@ Wil je de feed handmatig regenereren, draai dan lokaal:
 node tools/genereer-feed.js
 ```
 
+## Vindbaarheid (SEO)
+
+Zoekmachines kunnen de `#/blog/...`-adressen niet lezen. Daarom genereert de
+zelfde workflow per post een echte pagina op `blog/<slug>/index.html`, plus een
+overzicht op `blog/index.html` en een `sitemap.xml` met alle adressen. Elke
+pagina linkt door naar de interactieve versie op de site.
+
+Regenereren (of laat de workflow het doen bij elke push):
+
+```bash
+node tools/genereer-blogpaginas.js
+```
+
+Belangrijk voor vindbaarheid: meld de site eenmalig aan bij
+[Google Search Console](https://search.google.com/search-console) en
+[Bing Webmaster Tools](https://www.bing.com/webmasters) en dien daar de
+`sitemap.xml` in. Daarna regelt de workflow de rest.
+
+
