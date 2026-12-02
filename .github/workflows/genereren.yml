@@ -1,4 +1,4 @@
-name: RSS-feed bijwerken
+name: Site-generatie (RSS + blogpagina's)
 
 on:
   push:
@@ -6,14 +6,14 @@ on:
     paths:
       - "js/**"
       - "index.html"
-      - "tools/genereer-feed.js"
-      - ".github/workflows/feed.yml"
+      - "tools/**"
+      - ".github/workflows/genereren.yml"
 
 permissions:
   contents: write
 
 jobs:
-  feed:
+  genereren:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,9 +21,10 @@ jobs:
         with:
           node-version: "20"
       - run: node tools/genereer-feed.js
-      - name: Commit feed.xml als hij veranderde
+      - run: node tools/genereer-blogpaginas.js
+      - name: Commit gegenereerde bestanden als ze veranderden
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add feed.xml
-          git diff --cached --quiet || (git commit -m "RSS-feed bijgewerkt" && git push)
+          git add feed.xml sitemap.xml blog/
+          git diff --cached --quiet || (git commit -m "RSS-feed en blogpagina's bijgewerkt" && git push)
