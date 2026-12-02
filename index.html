@@ -13,6 +13,16 @@
   <meta property="og:image" content="https://cruquiuscrafts.nl/images/banner.png">
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      var thema = "licht";
+      try {
+        thema = localStorage.getItem("cruquiuscrafts-thema")
+          || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "donker" : "licht");
+      } catch (e) {}
+      document.documentElement.setAttribute("data-thema", thema);
+    })();
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -28,6 +38,7 @@
       <a href="#/buurt">Van de buurt</a>
       <a href="#/over">Over ons</a>
     </nav>
+    <button id="thema-knop" class="taal-knop" type="button" aria-label="Donkere of lichte weergave">🌙</button>
     <button id="taal-knop" class="taal-knop" type="button" aria-label="Switch language">EN</button>
   </header>
 
