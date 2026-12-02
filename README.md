@@ -38,3 +38,20 @@ De site kan daarmee uitgebreid worden zonder herbouw.
 - Werkt op elke gratis statische host (GitHub Pages, Netlify, Cloudflare Pages)
 - Blog en shop draaien op hash-routering (`#/blog/...`), dus geen server nodig
 - Tweetalig: taalkeuze via knop in de header, opgeslagen in localStorage (`cruquiuscrafts-taal`)
+- Donker/licht: themaknop in de header, opgeslagen in localStorage (`cruquiuscrafts-thema`); zonder keuze volgt de site de systeemvoorkeur
+
+## RSS
+
+De blog heeft een RSS-feed: [`feed.xml`](https://cruquiuscrafts.nl/feed.xml).
+Bezoekers kunnen hem in een RSS-lezer kwijt en zien zo automatisch nieuwe posts.
+
+De feed wordt bijgewerkt door een GitHub Actions-workflow: bij elke push naar
+`main` draait `node tools/genereer-feed.js`, die de posts uit de blogbestanden
+leest (dezelfde scripts als `index.html`). Een nieuwe post in `index.html`
+zetten is dus genoeg — de feed loopt automatisch mee.
+Wil je de feed handmatig regenereren, draai dan lokaal:
+
+```bash
+node tools/genereer-feed.js
+```
+
