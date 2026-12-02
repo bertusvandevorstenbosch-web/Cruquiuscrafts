@@ -91,7 +91,7 @@ function blogLijstHtml() {
 const ERF_VERHALEN = [
   { slug: "kas-aarde-en-bakken", label: { nl: "Kas & kippenhok", en: "Greenhouse & coop" } },
   { slug: "citroenen-van-eigen-boom", label: { nl: "Citroenenboom (in de kas)", en: "Lemon tree (in the greenhouse)" } },
-  { slug: "zeep-uit-de-schuur", label: { nl: "Schuur", en: "Shed" } },
+  { slug: "zeep-uit-de-schuur", label: { nl: "Garage", en: "Garage" } },
   { slug: "de-aardbeienmuur", label: { nl: "Aardbeienmuur", en: "Strawberry wall" } },
   { slug: "knoflook-de-grond-in", label: { nl: "Knoflookbed", en: "Garlic bed" } },
   { slug: "eerste-seizoen", label: { nl: "Verhoogde bedden", en: "Raised beds" } }
@@ -231,8 +231,8 @@ const TEKSTEN = {
   blogResultatenVoor: { nl: "verhalen gevonden voor", en: "stories found for" },
   erfKop: { nl: "Het erf", en: "The plot" },
   erfIntro: {
-    nl: "Een plattegrond van ons erf. Alles wat aanklikbaar is, heeft een verhaal \u2014 van de kas die in zes weken avonduren verscheen tot de muur vol aardbeien. Niet op schaal getekend: de schuur is in het echt nog indrukwekkender.",
-    en: "A map of our plot. Everything you can click has a story \u2014 from the greenhouse that appeared in six weeks of evenings and weekends to the wall full of strawberries. Not drawn to scale: the shed is even more impressive in real life."
+    nl: "Een plattegrond van ons erf, op de echte schaal: 10 meter breed en zo'n 40 meter diep. Alles wat aanklikbaar is, heeft een verhaal. We tekenen hem stap voor stap verder.",
+    en: "A map of our plot, at true scale: 10 metres wide and about 40 metres deep. Everything you can click has a story. We're drawing it step by step."
   },
   blogZoekLeeg: {
     nl: "Geen verhalen gevonden die hierop passen. Probeer een ander woord — of zoek gewoon even mee met de kippen in de compost.",
@@ -463,77 +463,44 @@ views.erf = function () {
       <a class="erf-hotspot" href="#/blog/${slug}" aria-label="${erfLabel(slug)}">
         <g>${inhoud}</g>
       </a>`;
+  // Schaal: 1 meter = 15 px. Erf is 10 m breed (x) en 40 m diep (y, huis onderaan).
+  // Plot-lokaal naar canvas: x_px = 70 + meter * 15, y_px = 30 + (40 - afstand_tot_huis) * 15.
   return `
     <div class="sectie-kop"><h2>${t(TEKSTEN.erfKop)}</h2></div>
     <p style="max-width:640px; color:var(--grijs); margin-bottom:20px;">
       ${t(TEKSTEN.erfIntro)}</p>
     <div class="erf-kaart">
-      <svg viewBox="0 0 600 800" role="img" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 340 780" role="img" xmlns="http://www.w3.org/2000/svg">
         <title>${t(TEKSTEN.erfKop)}</title>
-        <rect x="10" y="10" width="580" height="780" rx="16" fill="#eef3ea" stroke="#3d5a3d" stroke-width="9" stroke-dasharray="16 9" stroke-linecap="round"/>
-        <g fill="none" stroke="#ddd2b6" stroke-width="14" stroke-linecap="round">
-          <path d="M 300 655 L 300 165"/>
-          <path d="M 300 290 C 270 285 240 283 212 288"/>
-          <path d="M 300 255 C 345 255 390 245 438 240"/>
-          <path d="M 300 470 C 340 470 375 468 408 466"/>
+        <rect x="70" y="30" width="150" height="600" fill="#eef3ea" stroke="#3d5a3d" stroke-width="7" stroke-dasharray="12 7" stroke-linecap="round"/>
+        <g stroke="#e4ddcf" stroke-width="1">
+          <line x1="70" y1="105" x2="220" y2="105"/>
+          <line x1="70" y1="180" x2="220" y2="180"/>
+          <line x1="70" y1="255" x2="220" y2="255"/>
+          <line x1="70" y1="330" x2="220" y2="330"/>
+          <line x1="70" y1="405" x2="220" y2="405"/>
+          <line x1="70" y1="480" x2="220" y2="480"/>
+          <line x1="70" y1="555" x2="220" y2="555"/>
+        </g>
+        <g stroke="#6f6f64" stroke-width="1.5">
+          <line x1="62" y1="180" x2="70" y2="180"/>
+          <line x1="62" y1="330" x2="70" y2="330"/>
+          <line x1="62" y1="480" x2="70" y2="480"/>
+          <line x1="62" y1="630" x2="70" y2="630"/>
+        </g>
+        <g class="klein-text">
+          <text class="klein" x="56" y="184" text-anchor="end">10</text>
+          <text class="klein" x="56" y="334" text-anchor="end">20</text>
+          <text class="klein" x="56" y="484" text-anchor="end">30</text>
+          <text class="klein" x="56" y="634" text-anchor="end">40 m</text>
         </g>
         <g>
-          <rect x="200" y="660" width="200" height="100" rx="8" fill="#f4efe6" stroke="#2c3e2c" stroke-width="2.5"/>
-          <rect x="356" y="636" width="16" height="26" rx="3" fill="#a85636"/>
-          <text class="klein" x="300" y="716" text-anchor="middle">${t({ nl: "Huis", en: "House" })}</text>
-          <rect x="90" y="680" width="100" height="80" rx="8" fill="#e8dfc9" stroke="#d8cdb0" stroke-width="2"/>
-          <text class="klein" x="140" y="726" text-anchor="middle">${t({ nl: "Terras", en: "Terrace" })}</text>
-          <circle cx="520" cy="700" r="30" fill="#3d5a3d" fill-opacity="0.5"/>
-          <circle cx="512" cy="692" r="3" fill="#e2b93b"/>
-          <circle cx="530" cy="706" r="3" fill="#e2b93b"/>
+          <rect x="130" y="630" width="90" height="75" fill="#f4efe6" stroke="#2c3e2c" stroke-width="2.5"/>
+          <text class="klein" x="175" y="674" text-anchor="middle">${t({ nl: "Huis", en: "House" })}</text>
         </g>
-        <g>
-          <circle cx="245" cy="115" r="25" fill="#8a7a55" fill-opacity="0.25" stroke="#8a7a55" stroke-width="2" stroke-dasharray="5 5"/>
-          <text class="klein" x="245" y="162" text-anchor="middle">${t({ nl: "Compost", en: "Compost" })}</text>
-        </g>
-        ${svgHotspot("kas-aarde-en-bakken", `
-          <rect class="erf-vlak" x="60" y="240" width="150" height="110" rx="8" fill="#ffffff" stroke="#3d5a3d" stroke-width="2.5"/>
-          <line x1="60" y1="262" x2="210" y2="262" stroke="#e4ddcf" stroke-width="2"/>
-          <line x1="60" y1="286" x2="210" y2="286" stroke="#e4ddcf" stroke-width="2"/>
-          <line x1="60" y1="310" x2="210" y2="310" stroke="#e4ddcf" stroke-width="2"/>
-          <text x="120" y="338" text-anchor="middle">${t({ nl: "Kas", en: "Greenhouse" })}</text>
-          <rect class="erf-vlak" x="80" y="358" width="110" height="46" rx="8" fill="#c96f4a" fill-opacity="0.4" stroke="#a85636" stroke-width="2.5"/>
-          <text class="klein" x="135" y="387" text-anchor="middle">${t({ nl: "Kippenhok", en: "Coop" })}</text>
-          <rect class="erf-vlak" x="60" y="412" width="150" height="70" rx="8" fill="none" stroke="#3d5a3d" stroke-width="2.5" stroke-dasharray="7 6"/>
-          <text class="klein" x="135" y="452" text-anchor="middle">${t({ nl: "Ren", en: "Run" })}</text>`)}
-        ${svgHotspot("citroenen-van-eigen-boom", `
-          <circle class="erf-vlak" cx="172" cy="264" r="14" fill="#3d5a3d" fill-opacity="0.75"/>
-          <circle cx="168" cy="261" r="2.5" fill="#e2b93b"/>
-          <circle cx="176" cy="267" r="2.5" fill="#e2b93b"/>
-          <rect class="erf-vlak" x="164" y="277" width="16" height="13" rx="3" fill="#a85636"/>`)}
         ${svgHotspot("zeep-uit-de-schuur", `
-          <rect class="erf-vlak" x="430" y="90" width="130" height="95" rx="8" fill="#f4efe6" stroke="#2c3e2c" stroke-width="2.5"/>
-          <rect x="470" y="112" width="18" height="52" rx="3" fill="#ddd2b6"/>
-          <text x="500" y="150" text-anchor="middle">${erfLabel("zeep-uit-de-schuur")}</text>`)}
-        ${svgHotspot("de-aardbeienmuur", `
-          <rect class="erf-vlak" x="445" y="205" width="28" height="95" rx="6" fill="#c96f4a" fill-opacity="0.55" stroke="#a85636" stroke-width="2.5"/>
-          <line x1="449" y1="228" x2="469" y2="228" stroke="#a85636" stroke-width="1.5"/>
-          <line x1="449" y1="248" x2="469" y2="248" stroke="#a85636" stroke-width="1.5"/>
-          <line x1="449" y1="268" x2="469" y2="268" stroke="#a85636" stroke-width="1.5"/>
-          <line x1="449" y1="288" x2="469" y2="288" stroke="#a85636" stroke-width="1.5"/>
-          <text x="440" y="258" text-anchor="end">${erfLabel("de-aardbeienmuur")}</text>`)}
-        <g>
-          <circle cx="420" cy="345" r="22" fill="#3d5a3d" fill-opacity="0.6"/>
-          <rect x="416" y="362" width="8" height="14" rx="2" fill="#8a7a55"/>
-          <text class="klein" x="420" y="322" text-anchor="middle">${t({ nl: "Peer", en: "Pear" })}</text>
-          <circle cx="545" cy="345" r="22" fill="#3d5a3d" fill-opacity="0.6"/>
-          <rect x="541" y="362" width="8" height="14" rx="2" fill="#8a7a55"/>
-          <text class="klein" x="545" y="322" text-anchor="middle">${t({ nl: "Appelboom", en: "Apple tree" })}</text>
-        </g>
-        ${svgHotspot("knoflook-de-grond-in", `
-          <rect class="erf-vlak" x="455" y="340" width="55" height="35" rx="6" fill="#3d5a3d" fill-opacity="0.16" stroke="#3d5a3d" stroke-width="2.5"/>
-          <text class="klein" x="482" y="398" text-anchor="middle">${erfLabel("knoflook-de-grond-in")}</text>`)}
-        ${svgHotspot("eerste-seizoen", `
-          <rect class="erf-vlak" x="415" y="440" width="72" height="52" rx="8" fill="#c96f4a" fill-opacity="0.22" stroke="#c96f4a" stroke-width="2.5"/>
-          <rect class="erf-vlak" x="497" y="440" width="72" height="52" rx="8" fill="#c96f4a" fill-opacity="0.22" stroke="#c96f4a" stroke-width="2.5"/>
-          <rect class="erf-vlak" x="415" y="502" width="72" height="52" rx="8" fill="#c96f4a" fill-opacity="0.22" stroke="#c96f4a" stroke-width="2.5"/>
-          <rect class="erf-vlak" x="497" y="502" width="72" height="52" rx="8" fill="#c96f4a" fill-opacity="0.22" stroke="#c96f4a" stroke-width="2.5"/>
-          <text x="492" y="585" text-anchor="middle">${erfLabel("eerste-seizoen")}</text>`)}
+          <rect class="erf-vlak" x="85" y="465" width="45" height="135" fill="#f4efe6" stroke="#2c3e2c" stroke-width="2.5"/>
+          <text transform="rotate(-90 107 533)" x="107" y="533" text-anchor="middle">${erfLabel("zeep-uit-de-schuur")}</text>`)}
       </svg>
     </div>
     <ul class="erf-legenda">
