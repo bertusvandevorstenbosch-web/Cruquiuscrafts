@@ -89,12 +89,12 @@ function blogLijstHtml() {
 // De verhalen op de plattegrond van het erf. Nieuwe plek? Voeg hier een
 // regel toe en teken hem in views.erf (SVG) \u2014 de legenda loopt automatisch mee.
 const ERF_VERHALEN = [
-  { slug: "eerste-seizoen", label: { nl: "Verhoogde bedden", en: "Raised beds" } },
   { slug: "kas-aarde-en-bakken", label: { nl: "Kas & kippenhok", en: "Greenhouse & coop" } },
-  { slug: "de-aardbeienmuur", label: { nl: "Aardbeienmuur", en: "Strawberry wall" } },
+  { slug: "citroenen-van-eigen-boom", label: { nl: "Citroenenboom (in de kas)", en: "Lemon tree (in the greenhouse)" } },
   { slug: "zeep-uit-de-schuur", label: { nl: "Schuur", en: "Shed" } },
+  { slug: "de-aardbeienmuur", label: { nl: "Aardbeienmuur", en: "Strawberry wall" } },
   { slug: "knoflook-de-grond-in", label: { nl: "Knoflookbed", en: "Garlic bed" } },
-  { slug: "citroenen-van-eigen-boom", label: { nl: "Citroenenboom", en: "Lemon tree" } }
+  { slug: "eerste-seizoen", label: { nl: "Verhoogde bedden", en: "Raised beds" } }
 ];
 
 function erfLabel(slug) {
@@ -468,62 +468,72 @@ views.erf = function () {
     <p style="max-width:640px; color:var(--grijs); margin-bottom:20px;">
       ${t(TEKSTEN.erfIntro)}</p>
     <div class="erf-kaart">
-      <svg viewBox="0 0 840 540" role="img" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 600 800" role="img" xmlns="http://www.w3.org/2000/svg">
         <title>${t(TEKSTEN.erfKop)}</title>
-        <rect x="10" y="10" width="820" height="520" rx="16" fill="#eef3ea" stroke="#3d5a3d" stroke-width="9" stroke-dasharray="16 9" stroke-linecap="round"/>
+        <rect x="10" y="10" width="580" height="780" rx="16" fill="#eef3ea" stroke="#3d5a3d" stroke-width="9" stroke-dasharray="16 9" stroke-linecap="round"/>
         <g fill="none" stroke="#ddd2b6" stroke-width="14" stroke-linecap="round">
-          <path d="M 300 430 C 345 385 385 340 425 300"/>
-          <path d="M 425 300 C 465 250 500 205 545 175"/>
-          <path d="M 425 300 C 490 320 570 340 640 365"/>
-          <path d="M 140 385 C 140 330 220 300 300 290"/>
+          <path d="M 300 655 L 300 165"/>
+          <path d="M 300 290 C 270 285 240 283 212 288"/>
+          <path d="M 300 255 C 345 255 390 245 438 240"/>
+          <path d="M 300 470 C 340 470 375 468 408 466"/>
         </g>
-        ${svgHotspot("eerste-seizoen", `
-          <rect class="erf-vlak" x="62" y="80" width="86" height="54" rx="8" fill="#c96f4a" fill-opacity="0.22" stroke="#c96f4a" stroke-width="2.5"/>
-          <rect class="erf-vlak" x="166" y="80" width="86" height="54" rx="8" fill="#c96f4a" fill-opacity="0.22" stroke="#c96f4a" stroke-width="2.5"/>
-          <rect class="erf-vlak" x="62" y="156" width="86" height="54" rx="8" fill="#c96f4a" fill-opacity="0.22" stroke="#c96f4a" stroke-width="2.5"/>
-          <rect class="erf-vlak" x="166" y="156" width="86" height="54" rx="8" fill="#c96f4a" fill-opacity="0.22" stroke="#c96f4a" stroke-width="2.5"/>
-          <text x="157" y="245" text-anchor="middle">${erfLabel("eerste-seizoen")}</text>`)}
-        ${svgHotspot("knoflook-de-grond-in", `
-          <rect class="erf-vlak" x="274" y="84" width="64" height="40" rx="8" fill="#3d5a3d" fill-opacity="0.16" stroke="#3d5a3d" stroke-width="2.5"/>
-          <text class="klein" x="306" y="146" text-anchor="middle">${erfLabel("knoflook-de-grond-in")}</text>`)}
-        ${svgHotspot("citroenen-van-eigen-boom", `
-          <circle class="erf-vlak" cx="380" cy="130" r="28" fill="#3d5a3d" fill-opacity="0.75"/>
-          <circle cx="371" cy="123" r="3.5" fill="#e2b93b"/>
-          <circle cx="388" cy="132" r="3.5" fill="#e2b93b"/>
-          <circle cx="379" cy="141" r="3.5" fill="#e2b93b"/>
-          <rect class="erf-vlak" x="363" y="156" width="34" height="24" rx="5" fill="#a85636"/>
-          <text x="380" y="208" text-anchor="middle">${erfLabel("citroenen-van-eigen-boom")}</text>`)}
+        <g>
+          <rect x="200" y="660" width="200" height="100" rx="8" fill="#f4efe6" stroke="#2c3e2c" stroke-width="2.5"/>
+          <rect x="356" y="636" width="16" height="26" rx="3" fill="#a85636"/>
+          <text class="klein" x="300" y="716" text-anchor="middle">${t({ nl: "Huis", en: "House" })}</text>
+          <rect x="90" y="680" width="100" height="80" rx="8" fill="#e8dfc9" stroke="#d8cdb0" stroke-width="2"/>
+          <text class="klein" x="140" y="726" text-anchor="middle">${t({ nl: "Terras", en: "Terrace" })}</text>
+          <circle cx="520" cy="700" r="30" fill="#3d5a3d" fill-opacity="0.5"/>
+          <circle cx="512" cy="692" r="3" fill="#e2b93b"/>
+          <circle cx="530" cy="706" r="3" fill="#e2b93b"/>
+        </g>
+        <g>
+          <circle cx="245" cy="115" r="25" fill="#8a7a55" fill-opacity="0.25" stroke="#8a7a55" stroke-width="2" stroke-dasharray="5 5"/>
+          <text class="klein" x="245" y="162" text-anchor="middle">${t({ nl: "Compost", en: "Compost" })}</text>
+        </g>
         ${svgHotspot("kas-aarde-en-bakken", `
-          <rect class="erf-vlak" x="470" y="60" width="185" height="112" rx="8" fill="#ffffff" stroke="#3d5a3d" stroke-width="2.5"/>
-          <line x1="470" y1="88" x2="655" y2="88" stroke="#e4ddcf" stroke-width="2"/>
-          <line x1="470" y1="116" x2="655" y2="116" stroke="#e4ddcf" stroke-width="2"/>
-          <line x1="470" y1="144" x2="655" y2="144" stroke="#e4ddcf" stroke-width="2"/>
-          <text x="562" y="120" text-anchor="middle">${t({ nl: "Kas", en: "Greenhouse" })}</text>
-          <rect class="erf-vlak" x="674" y="58" width="92" height="52" rx="8" fill="#c96f4a" fill-opacity="0.4" stroke="#a85636" stroke-width="2.5"/>
-          <text class="klein" x="720" y="100" text-anchor="middle">${t({ nl: "Kippenhok", en: "Coop" })}</text>
-          <rect class="erf-vlak" x="668" y="126" width="108" height="66" rx="8" fill="none" stroke="#3d5a3d" stroke-width="2.5" stroke-dasharray="7 6"/>`)}
+          <rect class="erf-vlak" x="60" y="240" width="150" height="110" rx="8" fill="#ffffff" stroke="#3d5a3d" stroke-width="2.5"/>
+          <line x1="60" y1="262" x2="210" y2="262" stroke="#e4ddcf" stroke-width="2"/>
+          <line x1="60" y1="286" x2="210" y2="286" stroke="#e4ddcf" stroke-width="2"/>
+          <line x1="60" y1="310" x2="210" y2="310" stroke="#e4ddcf" stroke-width="2"/>
+          <text x="120" y="338" text-anchor="middle">${t({ nl: "Kas", en: "Greenhouse" })}</text>
+          <rect class="erf-vlak" x="80" y="358" width="110" height="46" rx="8" fill="#c96f4a" fill-opacity="0.4" stroke="#a85636" stroke-width="2.5"/>
+          <text class="klein" x="135" y="387" text-anchor="middle">${t({ nl: "Kippenhok", en: "Coop" })}</text>
+          <rect class="erf-vlak" x="60" y="412" width="150" height="70" rx="8" fill="none" stroke="#3d5a3d" stroke-width="2.5" stroke-dasharray="7 6"/>
+          <text class="klein" x="135" y="452" text-anchor="middle">${t({ nl: "Ren", en: "Run" })}</text>`)}
+        ${svgHotspot("citroenen-van-eigen-boom", `
+          <circle class="erf-vlak" cx="172" cy="264" r="14" fill="#3d5a3d" fill-opacity="0.75"/>
+          <circle cx="168" cy="261" r="2.5" fill="#e2b93b"/>
+          <circle cx="176" cy="267" r="2.5" fill="#e2b93b"/>
+          <rect class="erf-vlak" x="164" y="277" width="16" height="13" rx="3" fill="#a85636"/>`)}
         ${svgHotspot("zeep-uit-de-schuur", `
-          <rect class="erf-vlak" x="640" y="362" width="132" height="92" rx="8" fill="#f4efe6" stroke="#2c3e2c" stroke-width="2.5"/>
-          <rect x="748" y="388" width="18" height="50" rx="3" fill="#ddd2b6"/>
-          <text x="696" y="414" text-anchor="middle">${erfLabel("zeep-uit-de-schuur")}</text>`)}
-        <g>
-          <rect x="62" y="392" width="158" height="108" rx="8" fill="#f4efe6" stroke="#2c3e2c" stroke-width="2.5"/>
-          <rect x="176" y="368" width="16" height="26" rx="3" fill="#a85636"/>
-          <text class="klein" x="141" y="452" text-anchor="middle">${t({ nl: "Huis", en: "House" })}</text>
-          <rect x="238" y="432" width="112" height="68" rx="8" fill="#e8dfc9" stroke="#d8cdb0" stroke-width="2"/>
-          <text class="klein" x="294" y="472" text-anchor="middle">${t({ nl: "Terras", en: "Terrace" })}</text>
-        </g>
+          <rect class="erf-vlak" x="430" y="90" width="130" height="95" rx="8" fill="#f4efe6" stroke="#2c3e2c" stroke-width="2.5"/>
+          <rect x="470" y="112" width="18" height="52" rx="3" fill="#ddd2b6"/>
+          <text x="500" y="150" text-anchor="middle">${erfLabel("zeep-uit-de-schuur")}</text>`)}
         ${svgHotspot("de-aardbeienmuur", `
-          <rect class="erf-vlak" x="228" y="298" width="28" height="100" rx="6" fill="#c96f4a" fill-opacity="0.55" stroke="#a85636" stroke-width="2.5"/>
-          <line x1="232" y1="323" x2="252" y2="323" stroke="#a85636" stroke-width="1.5"/>
-          <line x1="232" y1="343" x2="252" y2="343" stroke="#a85636" stroke-width="1.5"/>
-          <line x1="232" y1="363" x2="252" y2="363" stroke="#a85636" stroke-width="1.5"/>
-          <line x1="232" y1="383" x2="252" y2="383" stroke="#a85636" stroke-width="1.5"/>
-          <text x="268" y="336">${erfLabel("de-aardbeienmuur")}</text>`)}
+          <rect class="erf-vlak" x="445" y="205" width="28" height="95" rx="6" fill="#c96f4a" fill-opacity="0.55" stroke="#a85636" stroke-width="2.5"/>
+          <line x1="449" y1="228" x2="469" y2="228" stroke="#a85636" stroke-width="1.5"/>
+          <line x1="449" y1="248" x2="469" y2="248" stroke="#a85636" stroke-width="1.5"/>
+          <line x1="449" y1="268" x2="469" y2="268" stroke="#a85636" stroke-width="1.5"/>
+          <line x1="449" y1="288" x2="469" y2="288" stroke="#a85636" stroke-width="1.5"/>
+          <text x="440" y="258" text-anchor="end">${erfLabel("de-aardbeienmuur")}</text>`)}
         <g>
-          <circle cx="425" cy="435" r="25" fill="#8a7a55" fill-opacity="0.25" stroke="#8a7a55" stroke-width="2" stroke-dasharray="5 5"/>
-          <text class="klein" x="425" y="482" text-anchor="middle">${t({ nl: "Compost", en: "Compost" })}</text>
+          <circle cx="420" cy="345" r="22" fill="#3d5a3d" fill-opacity="0.6"/>
+          <rect x="416" y="362" width="8" height="14" rx="2" fill="#8a7a55"/>
+          <text class="klein" x="420" y="322" text-anchor="middle">${t({ nl: "Peer", en: "Pear" })}</text>
+          <circle cx="545" cy="345" r="22" fill="#3d5a3d" fill-opacity="0.6"/>
+          <rect x="541" y="362" width="8" height="14" rx="2" fill="#8a7a55"/>
+          <text class="klein" x="545" y="322" text-anchor="middle">${t({ nl: "Appelboom", en: "Apple tree" })}</text>
         </g>
+        ${svgHotspot("knoflook-de-grond-in", `
+          <rect class="erf-vlak" x="455" y="340" width="55" height="35" rx="6" fill="#3d5a3d" fill-opacity="0.16" stroke="#3d5a3d" stroke-width="2.5"/>
+          <text class="klein" x="482" y="398" text-anchor="middle">${erfLabel("knoflook-de-grond-in")}</text>`)}
+        ${svgHotspot("eerste-seizoen", `
+          <rect class="erf-vlak" x="415" y="440" width="72" height="52" rx="8" fill="#c96f4a" fill-opacity="0.22" stroke="#c96f4a" stroke-width="2.5"/>
+          <rect class="erf-vlak" x="497" y="440" width="72" height="52" rx="8" fill="#c96f4a" fill-opacity="0.22" stroke="#c96f4a" stroke-width="2.5"/>
+          <rect class="erf-vlak" x="415" y="502" width="72" height="52" rx="8" fill="#c96f4a" fill-opacity="0.22" stroke="#c96f4a" stroke-width="2.5"/>
+          <rect class="erf-vlak" x="497" y="502" width="72" height="52" rx="8" fill="#c96f4a" fill-opacity="0.22" stroke="#c96f4a" stroke-width="2.5"/>
+          <text x="492" y="585" text-anchor="middle">${erfLabel("eerste-seizoen")}</text>`)}
       </svg>
     </div>
     <ul class="erf-legenda">
