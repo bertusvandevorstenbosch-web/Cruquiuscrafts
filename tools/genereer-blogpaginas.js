@@ -52,12 +52,12 @@ function cover(p) {
   return basis + "/" + c;
 }
 
-// De knop komt uit js/instagram.js, dat hierboven samen met data.js is
-// ingelezen; in Node levert het gewoon de NL-versie van de knop op.
-function instagramKnop(p) {
-  const hulp = (typeof window !== "undefined" && window.CruquiusInstagram) ||
-    (typeof CruquiusInstagram !== "undefined" && CruquiusInstagram);
-  return hulp ? hulp.knopHtml(p) : "";
+// De balk komt uit js/delen.js, dat hierboven samen met data.js en
+// js/instagram.js is ingelezen; in Node levert het de NL-versie op.
+function delenBalk(p) {
+  const hulp = (typeof window !== "undefined" && window.DelenBalk) ||
+    (typeof DelenBalk !== "undefined" && DelenBalk);
+  return hulp ? hulp.html(p) : "";
 }
 
 function tekstMetAbsoluteAfbeeldingen(tekst) {
@@ -117,7 +117,7 @@ function postPagina(p) {
       <a class="terug" href="${interactief}">&larr; dit verhaal op de site</a>
       <h1>${escapeHtml(titel)}</h1>
       <div class="meta">${nldatum(p.datum)} &middot; ${escapeHtml(p.auteur)} &middot; ${leestijd(p.tekst.nl)} min lezen</div>
-      <div class="post-acties">${instagramKnop(p)}</div>
+      <div class="post-acties">${delenBalk(p)}</div>
       <img class="afbeelding" src="${cover(p)}" alt="${escapeHtml(titel)}">
       <div class="tekst">${tekst}</div>
     </article>

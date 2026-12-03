@@ -452,7 +452,7 @@ views.blogPost = function (slug) {
       <a class="terug" href="#/blog">${t(TEKSTEN.terugNaarBlog)}</a>
       <h1>${t(p.titel)}</h1>
       <div class="meta">${nldatum(p.datum)} · ${p.auteur} · ${leestijd(p)} ${t(TEKSTEN.minLezen)}</div>
-      <div class="post-acties">${CruquiusInstagram.knopHtml(p)}</div>
+      <div class="post-acties">${DelenBalk.html(p)}</div>
       <img class="afbeelding" src="${postCover(p)}" alt="${t(p.titel)}">
       <div class="tekst">${t(p.tekst)}</div>
     </article>${nav}`;
