@@ -20,7 +20,7 @@
       bijschrift: "Bijschrift (aan te passen):",
       hint: "Tip: Instagram maakt links in bijschriften niet klikbaar — zet cruquiuscrafts.nl in je bio. Download daarna de afbeelding, kopieer de tekst en plak ze in de Instagram-app (nieuw bericht \u2192 afbeelding kiezen).",
       bijschriftLink: "Lees het hele verhaal op cruquiuscrafts.nl — de link staat in de bio.",
-      hashtags: "#urbanboerderij #moestuin #cruquius #zelfgemaakt #handgemaakt",
+      hashtags: "#urbanboerderij #moestuin #zelfvoorzienend #zelfmaken #handgemaakt #kas #fermenteren #cruquius #haarlem #haarlemmermeer",
       mislukt: "Afbeelding maken lukte niet op dit apparaat \u2014 probeer het in een andere browser."
     },
     en: {
@@ -33,7 +33,7 @@
       bijschrift: "Caption (editable):",
       hint: "Tip: Instagram doesn't make caption links clickable — put cruquiuscrafts.nl in your bio. Then download the image, copy the caption and paste both into the Instagram app (new post \u2192 choose image).",
       bijschriftLink: "Read the full story at cruquiuscrafts.nl — link in bio.",
-      hashtags: "#urbanfarm #growyourown #handmade #diy #slowliving",
+      hashtags: "#urbanfarm #growyourown #selfsufficient #diy #handmade #greenhouse #fermentation #slowliving #fromscratch #haarlem",
       mislukt: "Could not create the image on this device \u2014 try another browser."
     }
   };
