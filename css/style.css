@@ -383,3 +383,17 @@ main { max-width: 960px; margin: 0 auto; padding: 24px 18px 60px; }
 }
 .ig-acties { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
 .ig-hint { color: var(--grijs); font-size: 0.85rem; margin: 10px 0 0; }
+
+/* Deelbalk onder blogposts */
+.deel-balk, .post-acties {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  margin: 14px 0 4px; padding: 10px 0;
+  border-top: 1px solid var(--rand); border-bottom: 1px solid var(--rand);
+}
+.deel-label { color: var(--grijs); font-size: 0.85rem; }
+.deel-item {
+  background: none; border: none; padding: 0; cursor: pointer;
+  font: inherit; font-size: 0.9rem; font-weight: 600;
+  color: var(--groen); text-decoration: none;
+}
+.deel-item:hover { color: var(--terracotta); }
