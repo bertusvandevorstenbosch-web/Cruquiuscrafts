@@ -7,7 +7,6 @@
 // worden ingelezen (daarom staat er bovenin geen DOM-code).
 
 (function () {
-  var DOMEIN = "https://cruquiuscrafts.nl";
   var GROOTTE = 1080;
 
   var TEKSTEN = {
@@ -19,8 +18,8 @@
       gekopieerd: "Tekst gekopieerd!",
       sluit: "Sluiten",
       bijschrift: "Bijschrift (aan te passen):",
-      hint: "Instagram uploadt niet via de website: download de afbeelding, kopieer de tekst en plak ze in de Instagram-app (nieuw bericht \u2192 afbeelding kiezen).",
-      bijschriftLink: "Lees het hele verhaal op",
+      hint: "Tip: Instagram maakt links in bijschriften niet klikbaar — zet cruquiuscrafts.nl in je bio. Download daarna de afbeelding, kopieer de tekst en plak ze in de Instagram-app (nieuw bericht \u2192 afbeelding kiezen).",
+      bijschriftLink: "Lees het hele verhaal op cruquiuscrafts.nl — de link staat in de bio.",
       hashtags: "#urbanboerderij #moestuin #cruquius #zelfgemaakt #handgemaakt",
       mislukt: "Afbeelding maken lukte niet op dit apparaat \u2014 probeer het in een andere browser."
     },
@@ -32,8 +31,8 @@
       gekopieerd: "Caption copied!",
       sluit: "Close",
       bijschrift: "Caption (editable):",
-      hint: "Instagram can't upload from the website: download the image, copy the caption and paste both into the Instagram app (new post \u2192 choose image).",
-      bijschriftLink: "Read the full story at",
+      hint: "Tip: Instagram doesn't make caption links clickable — put cruquiuscrafts.nl in your bio. Then download the image, copy the caption and paste both into the Instagram app (new post \u2192 choose image).",
+      bijschriftLink: "Read the full story at cruquiuscrafts.nl — link in bio.",
       hashtags: "#urbanfarm #growyourown #handmade #diy #slowliving",
       mislukt: "Could not create the image on this device \u2014 try another browser."
     }
@@ -68,7 +67,7 @@
 
   function bijschrift(p) {
     var L = teksten();
-    return titelVan(p) + "\n\n" + inleidingVan(p) + "\n\n" + L.bijschriftLink + " " + DOMEIN + "/blog/" + p.slug + "/\n\n" + L.hashtags;
+    return titelVan(p) + "\n\n" + inleidingVan(p) + "\n\n" + L.bijschriftLink + "\n\n" + L.hashtags;
   }
 
   function tekstOpCanvas(ctx, regel, x, y, maxBreedte) {
