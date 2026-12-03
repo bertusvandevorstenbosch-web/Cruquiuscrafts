@@ -7,7 +7,6 @@
 // worden ingelezen (daarom staat er bovenin geen DOM-code).
 
 (function () {
-  var DOMEIN = "https://cruquiuscrafts.nl";
   var GROOTTE = 1080;
 
   var TEKSTEN = {
@@ -16,12 +15,14 @@
       kop: "Instagram-post maken",
       download: "\ud83d\udcbe Afbeelding downloaden",
       kopieer: "\ud83d\udccb Tekst kopi\u00ebren",
+      kopieerHashtags: "#\ufe0f\u20e3 Hashtags",
+      delen: "\ud83d\udce4 Delen",
       gekopieerd: "Tekst gekopieerd!",
       sluit: "Sluiten",
       bijschrift: "Bijschrift (aan te passen):",
-      hint: "Instagram uploadt niet via de website: download de afbeelding, kopieer de tekst en plak ze in de Instagram-app (nieuw bericht \u2192 afbeelding kiezen).",
-      bijschriftLink: "Lees het hele verhaal op",
-      hashtags: "#urbanboerderij #moestuin #cruquius #zelfgemaakt #handgemaakt",
+      hint: "Tip: Instagram maakt links in bijschriften niet klikbaar — zet cruquiuscrafts.nl in je bio. Op je telefoon opent \ud83d\udce4 Delen meteen het deelfrontend; op computer: download de afbeelding en plak de tekst in de app.",
+      bijschriftLink: "Lees het hele verhaal op cruquiuscrafts.nl — de link staat in de bio.",
+      hashtags: "#urbanboerderij #moestuin #zelfvoorzienend #zelfmaken #handgemaakt #kas #fermenteren #cruquius #haarlem #haarlemmermeer",
       mislukt: "Afbeelding maken lukte niet op dit apparaat \u2014 probeer het in een andere browser."
     },
     en: {
@@ -29,12 +30,14 @@
       kop: "Create Instagram post",
       download: "\ud83d\udcbe Download image",
       kopieer: "\ud83d\udccb Copy caption",
+      kopieerHashtags: "#\ufe0f\u20e3 Hashtags",
+      delen: "\ud83d\udce4 Share",
       gekopieerd: "Caption copied!",
       sluit: "Close",
       bijschrift: "Caption (editable):",
-      hint: "Instagram can't upload from the website: download the image, copy the caption and paste both into the Instagram app (new post \u2192 choose image).",
-      bijschriftLink: "Read the full story at",
-      hashtags: "#urbanfarm #growyourown #handmade #diy #slowliving",
+      hint: "Tip: Instagram doesn't make caption links clickable — put cruquiuscrafts.nl in your bio. On your phone, \ud83d\udce4 Share opens the share sheet directly; on desktop, download the image and paste the caption in the app.",
+      bijschriftLink: "Read the full story at cruquiuscrafts.nl — link in bio.",
+      hashtags: "#urbanfarm #growyourown #selfsufficient #diy #handmade #greenhouse #fermentation #slowliving #fromscratch #haarlem",
       mislukt: "Could not create the image on this device \u2014 try another browser."
     }
   };
@@ -68,7 +71,7 @@
 
   function bijschrift(p) {
     var L = teksten();
-    return titelVan(p) + "\n\n" + inleidingVan(p) + "\n\n" + L.bijschriftLink + " " + DOMEIN + "/blog/" + p.slug + "/\n\n" + L.hashtags;
+    return titelVan(p) + "\n\n" + inleidingVan(p) + "\n\n" + L.bijschriftLink + "\n\n" + L.hashtags;
   }
 
   function tekstOpCanvas(ctx, regel, x, y, maxBreedte) {
@@ -125,6 +128,16 @@
     ctx.fillText("Cruquius Crafts \u00b7 cruquiuscrafts.nl", 72, S - 72);
   }
 
+  function kanDelen() {
+    try {
+      if (navigator.share && navigator.canShare) {
+        var proef = new File([""], "proef.png", { type: "image/png" });
+        return navigator.canShare({ files: [proef] });
+      }
+    } catch (e) {}
+    return false;
+  }
+
   function laadAfbeelding(src, klaar) {
     var img = new Image();
     img.onload = function () { klaar(img); };
@@ -137,10 +150,10 @@
     if (venster) venster.remove();
   }
 
-  function kopieerTekst(tekst, knop, L) {
+  function kopieerTekst(tekst, knop, L, standaard) {
     function gelukt() {
       knop.textContent = L.gekopieerd;
-      setTimeout(function () { knop.textContent = L.kopieer; }, 2000);
+      setTimeout(function () { knop.textContent = standaard; }, 2000);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(tekst).then(gelukt, function () { valTerug(); });
@@ -175,8 +188,10 @@
       '  <label class="ig-label">' + L.bijschrift + "</label>" +
       '  <textarea class="ig-bijschrift" id="ig-bijschrift"></textarea>' +
       '  <div class="ig-acties">' +
+      '    <button type="button" class="knop groen klein" id="ig-delen"></button>' +
       '    <button type="button" class="knop groen klein" id="ig-download"></button>' +
       '    <button type="button" class="knop licht klein" id="ig-kopieer"></button>' +
+      '    <button type="button" class="knop licht klein" id="ig-hashtags"></button>' +
       "  </div>" +
       '  <p class="ig-hint">' + L.hint + "</p>" +
       "</div>";
@@ -196,6 +211,27 @@
     var canvas = venster.querySelector("#ig-canvas");
     var bijschriftVeld = venster.querySelector("#ig-bijschrift");
     bijschriftVeld.value = bijschrift(p);
+
+    var delen = venster.querySelector("#ig-delen");
+    if (kanDelen()) {
+      delen.textContent = L.delen;
+      delen.addEventListener("click", function () {
+        try {
+          canvas.toBlob(function (blob) {
+            if (!blob) {
+              venster.querySelector(".ig-hint").textContent = L.mislukt;
+              return;
+            }
+            var bestand = new File([blob], "instagram-" + p.slug + ".png", { type: "image/png" });
+            navigator.share({ files: [bestand], text: bijschriftVeld.value }).catch(function () {});
+          }, "image/png");
+        } catch (e) {
+          venster.querySelector(".ig-hint").textContent = L.mislukt;
+        }
+      });
+    } else {
+      delen.style.display = "none";
+    }
 
     var download = venster.querySelector("#ig-download");
     download.textContent = L.download;
@@ -222,7 +258,13 @@
     var kopieer = venster.querySelector("#ig-kopieer");
     kopieer.textContent = L.kopieer;
     kopieer.addEventListener("click", function () {
-      kopieerTekst(bijschriftVeld.value, kopieer, L);
+      kopieerTekst(bijschriftVeld.value, kopieer, L, L.kopieer);
+    });
+
+    var hashtagKnop = venster.querySelector("#ig-hashtags");
+    hashtagKnop.textContent = L.kopieerHashtags;
+    hashtagKnop.addEventListener("click", function () {
+      kopieerTekst(teksten().hashtags, hashtagKnop, L, L.kopieerHashtags);
     });
 
     laadAfbeelding(coverVan(p), function (img) {
