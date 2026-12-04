@@ -605,7 +605,6 @@ function render() {
   const tag = document.getElementById("footer-tag");
   if (tag) tag.textContent = t(TEKSTEN.footerTag);
   document.documentElement.lang = taal;
-  if (!(delen[0] === "blog" && delen[1])) window.scrollTo(0, 0);
 }
 
 function zetTaalKnop() {
@@ -648,7 +647,12 @@ document.getElementById("taal-knop").addEventListener("click", () => {
   render();
 });
 
-window.addEventListener("hashchange", render);
+// Scrollen naar boven hoort bij het navigeren zelf (hashchange), niet bij
+// elke render — zo blijft je leespositie staan als je van taal wisselt.
+window.addEventListener("hashchange", function () {
+  render();
+  window.scrollTo(0, 0);
+});
 zetTaalKnop();
 zetThemaKnop();
 render();
