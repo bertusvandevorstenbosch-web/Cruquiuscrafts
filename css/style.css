@@ -397,3 +397,12 @@ main { max-width: 960px; margin: 0 auto; padding: 24px 18px 60px; }
   color: var(--groen); text-decoration: none;
 }
 .deel-item:hover { color: var(--terracotta); }
+
+/* Ingebedde filmpjes (bijv. YouTube) in blogposts: altijd breedte van het
+   verhaal, 16:9-verhouding, en pas laden als de post open staat. */
+.artikel .tekst iframe {
+  display: block; width: 100%; max-width: 100%;
+  aspect-ratio: 16 / 9; height: auto;
+  border: 0; border-radius: 10px; margin: 16px 0;
+  background: var(--zand);
+}
