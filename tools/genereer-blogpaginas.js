@@ -71,6 +71,19 @@ function schrijf(relatief, inhoud) {
   console.log("geschreven:", relatief);
 }
 
+// Menu zoals op de site; Blog wijst naar het overzicht met echte paden.
+function statischeNav() {
+  return `
+    <nav class="site-nav">
+      <a href="/#/">Home</a>
+      <a href="/#/winkel">Winkel</a>
+      <a href="/#/workshops">Workshops</a>
+      <a href="/blog/">Blog</a>
+      <a href="/#/buurt">Van de buurt</a>
+      <a href="/#/over">Over ons</a>
+    </nav>`;
+}
+
 function postPagina(p) {
   const titel = p.titel.nl;
   const beschrijving = p.inleiding.nl.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
@@ -111,6 +124,7 @@ function postPagina(p) {
   <header class="site-header">
     <a href="/" class="logo"><strong>Cruquius <em>Crafts</em></strong></a>
     <span style="font-size:0.9rem;">urban boerderij in Cruquius</span>
+    ${statischeNav()}
   </header>
   <main>
     <article class="artikel">
@@ -161,6 +175,7 @@ function overzichtPagina() {
   <header class="site-header">
     <a href="/" class="logo"><strong>Cruquius <em>Crafts</em></strong></a>
     <span style="font-size:0.9rem;">urban boerderij in Cruquius</span>
+    ${statischeNav()}
   </header>
   <main>
     <div class="sectie-kop"><h2>Blog &mdash; alle verhalen</h2></div>
