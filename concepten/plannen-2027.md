@@ -55,6 +55,10 @@ Afgelopen januari begonnen we met een lijstje: alles wat er moet gebeuren rondom
 - **De knoflook oogsten.** Zit sinds september [in de grond](#/blog/knoflook-de-grond-in), dus het grootste werk is al gedaan — ik hoef alleen op tijd te zijn.
 - **Vissaus bottelen.** [De elf-maandenfoto](#/blog/zelf-vissaus-maken) liet het al zien: de saus is er bijna. Eén fles per keer openen en ondertussen een nieuwe batch starten — het solera-principe, maar dan met ansjovis.
 
+### En dan: de app
+
+Er staat ook iets op het lijstje wat je niet in de tuin vindt: een moestuin-app, zelfgebouwd. 2027 wordt het testjaar — en als een jaar tuinieren ermee lukt, komt hij naar je toe.
+
 **Slotzin:** *Dit staat er nu zwart op wit. In december 2027 lees je hier wat er van terechtkwam — naar alle waarschijnlijkheid deels opnieuw opgeschoven.*
 
 ## EN-tekst (idiomatisch, basisversie)
@@ -76,6 +80,10 @@ In January we started our very first list: everything that needs doing around th
 - **Growing luffa**, so I can shower with [soap](#/blog/zeep-uit-de-schuur) and a sponge from our own garden. The bathroom corner is becoming fully self-sufficient, slowly but surely.
 - **Harvesting the garlic.** It's been [in the ground](#/blog/knoflook-de-grond-in) since September, so the hardest work is done — I just have to be there on time.
 - **Bottling the fish sauce.** [The eleven-month photo](#/blog/zelf-vissaus-maken) already showed it: the sauce is nearly there. Open one jar at a time and start a new batch in the meantime — the solera system, but with anchovies.
+
+### And then: the app
+
+There's also something on the list you won't find in the garden: a vegetable-garden app, built by us. 2027 becomes the test year — and if a year of gardening on it goes well, it's coming your way.
 
 **Slotzin EN:** *It's all in writing now. In December 2027 you can read here what came of it — odds are part of it gets postponed all over again.*
 
