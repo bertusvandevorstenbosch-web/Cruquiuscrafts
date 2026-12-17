@@ -66,7 +66,7 @@ function ontsnapHtml(s) {
 
 function postKaart(p) {
   return `
-        <a class="kaart post-kaart" href="#/blog/${p.slug}" style="text-decoration:none; color:inherit;">
+        <a class="kaart post-kaart" href="/blog/${p.slug}/" style="text-decoration:none; color:inherit;">
           <img class="afbeelding" src="${postCover(p)}" alt="">
           <div class="inhoud">
             <div class="datum">${nldatum(p.datum)} · ${p.auteur}</div>
@@ -367,10 +367,10 @@ views.home = function () {
     <div class="nu-op-het-erf">🌱 ${t(TEKSTEN.nuOpHetErf)}</div>
 
     <section class="sectie">
-      <div class="sectie-kop"><h2>${t(TEKSTEN.vanHetBlog)}</h2><a href="#/blog">${t(TEKSTEN.alleVerhalen)}</a></div>
+      <div class="sectie-kop"><h2>${t(TEKSTEN.vanHetBlog)}</h2><a href="/blog/">${t(TEKSTEN.alleVerhalen)}</a></div>
       <div class="grid">
         ${laatste.map(p => `
-          <a class="kaart post-kaart" href="#/blog/${p.slug}" style="text-decoration:none; color:inherit;">
+          <a class="kaart post-kaart" href="/blog/${p.slug}/" style="text-decoration:none; color:inherit;">
             <img class="afbeelding" src="${postCover(p)}" alt="">
             <div class="inhoud">
               <div class="datum">${nldatum(p.datum)}</div>
