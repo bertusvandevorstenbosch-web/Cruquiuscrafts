@@ -49,11 +49,11 @@ function rfc822(iso) {
 const items = posts.map(p => `
     <item>
       <title>${xmlEscape(p.titel.nl)}</title>
-      <link>${basis}#/blog/${p.slug}</link>
-      <guid isPermaLink="false">${basis}#/blog/${p.slug}</guid>
+      <link>${basis}/blog/${p.slug}/</link>
+      <guid isPermaLink="true">${basis}/blog/${p.slug}/</guid>
       <pubDate>${rfc822(p.datum)}</pubDate>
       <description>${xmlEscape(p.inleiding.nl)}</description>
-      <content:encoded>${cdata(p.tekst.nl)}</content:encoded>
+      <content:encoded>${cdata(p.tekst.nl.replace(/src="images\//g, 'src="' + basis + '/images/'))}</content:encoded>
     </item>`).join("\n");
 
 const laatste = posts[0] && posts[0].datum;

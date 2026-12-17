@@ -1,6 +1,6 @@
 # CONCEPT — Blogpost "Plannen voor 2027"
 
-**STATUS:** concept, klaar om te plaatsen (alle foto's binnen). PLAATSEN TUSSEN KERST EN OUD EN NIEUW (rond 27-30 december 2026).
+**STATUS:** concept, wacht op foto's van Bert (o.a. nieuwjaarsgroet als hoofdfoto). PLAATSEN TUSSEN KERST EN OUD EN NIEUW (rond 27-30 december 2026).
 Dit bestand wordt NIET door index.html geladen en is dus onzichtbaar op de site.
 Zodra de post live gaat: dit bestand verwijderen en de post in js/blog-plannen.js zetten
 (script-tag in index.html na blog-habanero.js).
@@ -44,7 +44,9 @@ Afgelopen januari begonnen we met een lijstje: alles wat er moet gebeuren rondom
 - **Een houten rookkast maken.** Want met al die fermenten en gepekelde vis moet het roken ook maar eens serieus genomen worden.
 - **Het oude kippenhok ombouwen tot hondenhok.** Bij spontane regenbuien kan Ollie er droog zitten als hij buiten is.
 - **Drie of vier verhoogde bedden** voor groenteteelt. De moestuin mag uit de grond en op hoogte.
-- **Een groene muur met fruit en vruchten** naast de garage, zo'n 12 meter lang. Aan de voet van de struiken gaan [de aardbeien](#/blog/de-aardbeienmuur). De aardbeientoren is daarmee verleden tijd: praktisch was hij niet, hij droogde sneller uit dan we konden gieten. Wat de toren wordt? Misschien kruiden, die zijn wat vergevender voor droogte. (Bewust geen foto van die plek: daar moet eerst flink gewerkt worden. 😄)
+- **Een groene muur met fruit en vruchten** naast de garage, zo'n 12 meter lang. Aan de voet van de struiken gaan [de aardbeien](#/blog/de-aardbeienmuur). De aardbeientoren is daarmee verleden tijd: praktisch was hij niet, hij droogde sneller uit dan we konden gieten. Wat de toren wordt? Misschien kruiden, die zijn wat vergevender voor droogte.
+
+[FOTO: plek naast garage waar de muur komt — Bert uploadt nog]
 
 ### Nieuw in 2027
 
@@ -79,7 +81,7 @@ In January we started our very first list: everything that needs doing around th
 
 ## Te doen bij plaatsen
 
-1. Geen nieuwe foto's meer nodig: alle foto's (covers, kussenbox, kas) staan al in images/.
+1. Foto's van Bert invoegen op de [FOTO]-plekken (covers niet inline herhalen, conventies).
 2. Cover-SVG images/blog-plannen.svg maken.
 3. Naar js/blog-plannen.js converteren (schema van de andere posts, datum 2026-12-01) + script-tag in index.html.
 4. Smoke-test + push + Pages-build check, zoals altijd.
