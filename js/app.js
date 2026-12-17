@@ -589,10 +589,10 @@ function render() {
   }
   document.querySelectorAll("#nav a").forEach(a => {
     const href = a.getAttribute("href");
-    const sleutel = href.replace(/^#\//, "") || "home";
+    const sleutel = (href.replace(/^#\//, "").replace(/\/$/, "") || "home");
     const label = t(TEKSTEN.nav[sleutel]);
     if (label) a.textContent = label;
-    a.classList.toggle("actief", href === "#/" + (delen[0] || ""));
+    a.classList.toggle("actief", href === "#/" + (delen[0] || "") || (href === "/blog/" && delen[0] === "blog"));
   });
   const contactLink = document.getElementById("footer-contact");
   if (contactLink) contactLink.textContent = t(TEKSTEN.nav.contact);
