@@ -34,6 +34,10 @@ eval(gevonden.map(f => fs.readFileSync(f, "utf8")).join("\n;\n") + "\n;\n" + `gl
 
 const posts = globalThis.__posts;
 
+// Zelfde volgorde als de site (js/app.js): nieuwste eerst. De sortering staat
+// daar in app.js, dat bewust níét wordt ingelezen, dus hier herhalen.
+posts.sort((a, b) => (a.datum < b.datum ? 1 : a.datum > b.datum ? -1 : 0));
+
 function escapeHtml(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
