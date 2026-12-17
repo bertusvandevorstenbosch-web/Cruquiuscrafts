@@ -34,6 +34,9 @@ eval(code + "\n;\n" + `globalThis.__posts = BLOGPOSTS;`);
 
 const posts = globalThis.__posts;
 
+// Nieuwste eerst, zoals op de site (js/app.js) — een RSS-feed hoort dat ook te zijn.
+posts.sort((a, b) => (a.datum < b.datum ? 1 : a.datum > b.datum ? -1 : 0));
+
 function xmlEscape(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
