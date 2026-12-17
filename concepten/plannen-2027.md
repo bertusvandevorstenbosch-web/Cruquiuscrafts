@@ -57,7 +57,7 @@ Afgelopen januari begonnen we met een lijstje: alles wat er moet gebeuren rondom
 
 ### En dan: de app
 
-Onder het mom "als je het zelf niet bouwt, bouw je het zelf" hebben we dit jaar iets gemaakt dat nergens gevraagd om werd: een moestuin-app. Met de planner, de taken per gewas, de oogstregistratie en de weerswaarschuwingen erin — alles wat op onze keukenkastje-lijstjes stond, maar dan op de telefoon. In 2027 wordt hij het **testjaar**: een heel seizoen lang runt deze tuin erop. Werkt hij zo goed als wij denken? Blijft hij leuk, ook in augustus met de tomaten? Als het antwoord ja is, willen we hem in 2028 graag met je delen. En wie er tussentijds nieuwsgierig naar is: stuur gerust een berichtje.
+Er staat ook iets op het lijstje wat je niet in de tuin vindt: een moestuin-app, zelfgebouwd. 2027 wordt het testjaar — en als een jaar tuinieren ermee lukt, komt hij naar je toe.
 
 **Slotzin:** *Dit staat er nu zwart op wit. In december 2027 lees je hier wat er van terechtkwam — naar alle waarschijnlijkheid deels opnieuw opgeschoven.*
 
@@ -83,7 +83,7 @@ In January we started our very first list: everything that needs doing around th
 
 ### And then: the app
 
-Under the motto "if you can't buy it, build it yourself", this year we made something nobody asked for: a vegetable-garden app. With the planner, the per-crop tasks, the harvest log and the weather warnings built in — everything that used to live on the little lists on the kitchen cabinet, but on your phone. In 2027 it becomes the **test year**: for a full season, this garden runs on it. Does it work as well as we think? Is it still fun in August, with the tomatoes? If the answer is yes, we'd love to share it with you in 2028. And if you're curious in the meantime: feel free to send us a message.
+There's also something on the list you won't find in the garden: a vegetable-garden app, built by us. 2027 becomes the test year — and if a year of gardening on it goes well, it's coming your way.
 
 **Slotzin EN:** *It's all in writing now. In December 2027 you can read here what came of it — odds are part of it gets postponed all over again.*
 
