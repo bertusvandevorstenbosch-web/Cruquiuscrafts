@@ -23,6 +23,18 @@ function locale() {
   return taal === "en" ? "en-US" : "nl-NL";
 }
 
+// Kerstgroet op de homepage: staat er automatisch t/m 5 januari 2027 en
+// verdwijnt daarna vanzelf. Weghalen? Dan dit blokje en de kerstgroet-sectie
+// in views.home verwijderen (plus de twee afbeeldingen in images/).
+const KERSTGROET_TOT = "2027-01-06"; // eerste dag waarop hij NIET meer zichtbaar is
+function kerstgroetZichtbaar() {
+  try {
+    return new Date() < new Date(KERSTGROET_TOT + "T00:00:00");
+  } catch (e) {
+    return false;
+  }
+}
+
 function euro(bedrag) {
   return "€ " + bedrag.toLocaleString(locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
@@ -342,6 +354,12 @@ views.home = function () {
         <a class="knop groen" href="#/workshops">${t(TEKSTEN.nav.workshops)}</a>
       </div>
     </section>
+
+    ${kerstgroetZichtbaar() ? `
+    <section class="kerstgroet-sectie">
+      <img class="kerstgroet" src="images/kerstgroet-${taal === "en" ? "en" : "nl"}.jpg"
+        alt="${taal === "en" ? "Merry Christmas and a Happy New Year! — Cruquius Crafts" : "Vrolijk Kerstfeest en een Gelukkig Nieuwjaar! — Cruquius Crafts"}">
+    </section>` : ""}
 
     <section class="sectie">
       <div class="twee-kolommen">
