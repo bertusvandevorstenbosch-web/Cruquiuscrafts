@@ -76,8 +76,17 @@ function schrijf(relatief, inhoud) {
 }
 
 // Menu zoals op de site; Blog wijst naar het overzicht met echte paden.
-function statischeNav() {
+// Header die exact gelijk is aan die van de interactieve site (index.html),
+// zodat het menu niet verspringt als je van de site naar /blog/ navigeert.
+// Thema-knop werkt hier zelfstandig (zelfde localStorage-sleutel als de site);
+// de taal-knop zet de voorkeur op EN en gaat naar de interactieve versie, die
+// de Engelstalige teksten toont.
+function statischeHeader(interactief) {
   return `
+    <a href="/#/" class="logo">
+      <img src="/images/logo.svg" alt="" class="logo-img">
+      <span>Cruquius <em>Crafts</em></span>
+    </a>
     <nav class="site-nav">
       <a href="/#/">Home</a>
       <a href="/#/winkel">Winkel</a>
@@ -85,7 +94,32 @@ function statischeNav() {
       <a href="/blog/">Blog</a>
       <a href="/#/buurt">Van de buurt</a>
       <a href="/#/over">Over ons</a>
-    </nav>`;
+    </nav>
+    <button id="thema-knop" class="taal-knop" type="button" aria-label="Donkere of lichte weergave">🌙</button>
+    <button id="taal-knop" class="taal-knop" type="button" aria-label="Switch language">EN</button>
+    <script>
+    (function () {
+      var thema = "licht";
+      try { thema = localStorage.getItem("cruquiuscrafts-thema") || "licht"; } catch (e) {}
+      document.documentElement.setAttribute("data-thema", thema);
+      var themaKnop = document.getElementById("thema-knop");
+      function zetIcoon() {
+        if (themaKnop) themaKnop.textContent = document.documentElement.getAttribute("data-thema") === "donker" ? "☀️" : "🌙";
+      }
+      zetIcoon();
+      if (themaKnop) themaKnop.addEventListener("click", function () {
+        var nieuw = document.documentElement.getAttribute("data-thema") === "donker" ? "licht" : "donker";
+        document.documentElement.setAttribute("data-thema", nieuw);
+        try { localStorage.setItem("cruquiuscrafts-thema", nieuw); } catch (e) {}
+        zetIcoon();
+      });
+      var taalKnop = document.getElementById("taal-knop");
+      if (taalKnop) taalKnop.addEventListener("click", function () {
+        try { localStorage.setItem("cruquiuscrafts-taal", "en"); } catch (e) {}
+        location.href = "${interactief}";
+      });
+    })();
+    </script>`;
 }
 
 function postPagina(p) {
@@ -126,9 +160,7 @@ function postPagina(p) {
 </head>
 <body>
   <header class="site-header">
-    <a href="/" class="logo"><strong>Cruquius <em>Crafts</em></strong></a>
-    <span style="font-size:0.9rem;">urban boerderij in Cruquius</span>
-    ${statischeNav()}
+    ${statischeHeader(interactief)}
   </header>
   <main>
     <article class="artikel">
@@ -155,6 +187,7 @@ function postPagina(p) {
 }
 
 function overzichtPagina() {
+  const interactief = basis + "/#/blog";
   const rijen = posts.map(p => `
     <a class="kaart post-kaart" href="/blog/${p.slug}/" style="text-decoration:none; color:inherit;">
       <img class="afbeelding" src="${cover(p)}" alt="">
@@ -177,9 +210,7 @@ function overzichtPagina() {
 </head>
 <body>
   <header class="site-header">
-    <a href="/" class="logo"><strong>Cruquius <em>Crafts</em></strong></a>
-    <span style="font-size:0.9rem;">urban boerderij in Cruquius</span>
-    ${statischeNav()}
+    ${statischeHeader(interactief)}
   </header>
   <main>
     <div class="sectie-kop"><h2>Blog &mdash; alle verhalen</h2></div>
