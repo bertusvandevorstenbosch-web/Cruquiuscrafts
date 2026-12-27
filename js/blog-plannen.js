@@ -1,6 +1,5 @@
-// Blogpost: plannen voor 2027. Tijdelijk geplaatst voor review van Bert;
-// na goedkeuring definitief in de kerstweek. Het concept staat in
-// concepten/plannen-2027.md. De cover is taalbewust (object {nl, en}).
+// Blogpost: plannen voor 2027 (nieuwjaarspost, geplaatst in de kerstweek).
+// De cover is taalbewust (object {nl, en}).
 
 const PLANNENPOSTS = [
   {

@@ -65,7 +65,11 @@ function delenBalk(p) {
 }
 
 function tekstMetAbsoluteAfbeeldingen(tekst) {
-  return String(tekst).replace(/src="images\//g, 'src="' + basis + '/images/');
+  return String(tekst)
+    .replace(/src="images\//g, 'src="' + basis + '/images/')
+    // Interne links werken op statische pagina's alleen met echte paden:
+    // href="#/blog/x" (voor de site) wordt hier href=".../blog/x/".
+    .replace(/href="#\/blog\/([^"]+)"/g, 'href="' + basis + '/blog/$1/"');
 }
 
 function schrijf(relatief, inhoud) {

@@ -56,7 +56,10 @@ const items = posts.map(p => `
       <guid isPermaLink="true">${basis}blog/${p.slug}/</guid>
       <pubDate>${rfc822(p.datum)}</pubDate>
       <description>${xmlEscape(p.inleiding.nl)}</description>
-      <content:encoded>${cdata(p.tekst.nl.replace(/src="images\//g, 'src="' + basis + 'images/'))}</content:encoded>
+      <content:encoded>${cdata(p.tekst.nl
+        .replace(/src="images\//g, 'src="' + basis + 'images/')
+        // Interne links in de feed moeten absolute URL's zijn:
+        .replace(/href="#\/blog\/([^"]+)"/g, 'href="' + basis + '/blog/$1/"'))}</content:encoded>
     </item>`).join("\n");
 
 const laatste = posts[0] && posts[0].datum;
